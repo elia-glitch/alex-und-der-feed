@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alex und der Feed – Lerneinheit News Literacy</title>
+<meta name="description" content="Interaktive Lerneinheit zu News Literacy: 15 Fragen rund um Feeds, Beitragsarten und bewusste News-Nutzung.">
+<script>
+/* =====================================================================
+   INHALTE
+   Texte hier ändern. Die richtige Antwort steht immer im Feld «correct»
+   (bei Schätzfragen im Feld «answer»), nie über die Position.
+   Optional: «intro» (Einleitungssatz) und «quote» (zitierter Beitrag,
+   wird als Kasten über der Frage angezeigt).
+   Typen: "single" (Einzelauswahl), "multi" (Mehrfachauswahl),
+          "truefalse" (Wahr/Falsch), "slider" (Schätzfrage 0–100 %)
+   ===================================================================== */
+
+const INTRO = {
+  title: "Alex und der Feed",
+  scenario: "Alex (21) wird von der Menge an News und Videos überflutet und geht auf Abstand. Wie kommt es dazu, und wie kann Alex ausgewogen informiert bleiben? Hilf Alex in 15 Fragen.",
+  duration: "Dauer: ca. 10 Minuten"
+};
+
+const BLOCKS = [
+  { id: 1, title: "Wie kommen News zu mir?", focus: "Circulation" },
+  { id: 2, title: "Was für ein Beitrag ist das?", focus: "Content" },
+  { id: 3, title: "Wie gehe ich damit um?", focus: "Consumption und Context" }
+];
+
+const QUESTIONS = [
+  {
+    id: 1, block: 1, type: "single",
+    prompt: "Die «For You»-Seite einer Person auf TikTok zeigt fast nur noch Kriegsvideos. Was erklärt das am besten?",
+    options: [
+      { text: "Zufall: Die App wählt Videos zufällig aus." },
+      { text: "Der Algorithmus zeigt mehr von dem, womit sich die Person vorher beschäftigt hat (Anschauen, Folgen, Interagieren).", correct: true },
+      { text: "Die TikTok-Redaktion entscheidet täglich, welche Themen wichtig sind." },
+      { text: "Alle Nutzer/innen sehen genau denselben Feed." }
+    ],
+    explanation: "Nicht nur Redaktionen, auch Algorithmen entscheiden mit, welche News dich erreichen. Was du anschaust, wem du folgst und womit du interagierst, prägt deinen Feed zunehmend."
+  },
+  {
+    id: 2, block: 1, type: "multi",
+    prompt: "Dein Feed zeigt dir zu viele Videos, die dich belasten. Womit kannst du gezielt dafür sorgen, dass du weniger davon siehst? (Mehrere Antworten richtig)",
+    options: [
+      { text: "Konten entfolgen oder stummschalten", correct: true },
+      { text: "Bei einzelnen Videos «Nicht interessiert» wählen", correct: true },
+      { text: "Empfehlungen in den App-Einstellungen zurücksetzen (je nach App)", correct: true },
+      { text: "Videos, die dich stören, trotzdem bis zum Ende ansehen" }
+    ],
+    explanation: "Wer die Einstellungen anpasst, nimmt Einfluss auf die Personalisierung. Tully et al. (2022, S. 1599) zählen das zu den Circulation-Skills. Videos bis zum Ende anzuschauen signalisiert der App dagegen eher Interesse."
+  },
+  {
+    id: 3, block: 1, type: "multi",
+    prompt: "Wer beeinflusst, welche Nachrichten dich in sozialen Medien erreichen? (Mehrere Antworten richtig)",
+    options: [
+      { text: "Redaktionen und Journalist/innen, die Inhalte veröffentlichen", correct: true },
+      { text: "Algorithmen der Plattformen", correct: true },
+      { text: "Kolleg/innen und Freund/innen, die Beiträge weiterleiten", correct: true },
+      { text: "Der Bund, der täglich bestimmt, welche News angezeigt werden" }
+    ],
+    explanation: "Laut Tully et al. (2022, S. 1598) wirken Organisationen, Journalist/innen, Publikum und Algorithmen als Gatekeeper. Eine staatliche Auswahl der angezeigten News gibt es in der Schweiz nicht."
+  },
+  {
+    id: 4, block: 1, type: "slider",
+    prompt: "Wie viele Menschen in der Schweiz meiden Nachrichten laut Digital News Report 2026 «manchmal» oder «oft»?",
+    answer: 39, tolerance: 5,
+    explanation: "39 % der Befragten in der Schweiz vermeiden Nachrichten manchmal oder oft (Egan et al., 2026, S. 117). Weltweit sind es 42 % (Egan et al., 2026, S. 14). Rückzug ist also verbreitet, löst das Problem der Menge aber nicht, weil man dann auch wichtige Informationen verpasst."
+  },
+  {
+    id: 5, block: 2, type: "single",
+    intro: "Alex sieht im Feed drei Beiträge zum gleichen Thema. Der erste lautet:",
+    quote: "Der Bundesrat beschliesst, die Stipendien um 5 Prozent zu erhöhen. Die Vorlage geht nun ins Parlament.",
+    prompt: "Was ist das?",
+    options: [
+      { text: "Nachricht (berichtet Fakten)", correct: true },
+      { text: "Meinung (bewertet)" },
+      { text: "Emotionalisierte Darstellung (Einzelschicksal)" },
+      { text: "Werbung" }
+    ],
+    explanation: "Der Beitrag nennt, wer was beschlossen hat und wie es weitergeht, ohne zu bewerten. Er stellt die Fakten dar und nimmt keine Seite ein."
+  },
+  {
+    id: 6, block: 2, type: "single",
+    intro: "Der zweite Beitrag zum gleichen Thema lautet:",
+    quote: "Endlich! Wer jetzt noch gegen das Stipendien-Plus ist, hat den Schuss nicht gehört.",
+    prompt: "Was ist das?",
+    options: [
+      { text: "Nachricht (berichtet Fakten)" },
+      { text: "Meinung (bewertet)", correct: true },
+      { text: "Emotionalisierte Darstellung (Einzelschicksal)" },
+      { text: "Werbung" }
+    ],
+    explanation: "Typische Merkmale einer Meinung sind Wertungen («endlich», «hat den Schuss nicht gehört») und eine klar einseitige Position. Tully et al. (2022, S. 1597) zählen es zu den Content-Skills, News von anderen Inhalten zu unterscheiden."
+  },
+  {
+    id: 7, block: 2, type: "single",
+    intro: "Der dritte Beitrag zum gleichen Thema lautet:",
+    quote: "Schockierend: Diese Studentin verliert wegen fehlender Stipendien ihre Wohnung – und niemand hilft ihr!",
+    prompt: "Was trifft am ehesten zu?",
+    options: [
+      { text: "Nachricht (berichtet Fakten)" },
+      { text: "Meinung (bewertet)" },
+      { text: "Emotionalisierte Darstellung (Einzelschicksal im Fokus)", correct: true },
+      { text: "Werbung" }
+    ],
+    explanation: "Der Beitrag stellt eine Einzelperson ins Zentrum und arbeitet mit Gefühlswörtern. Das weckt Mitgefühl, zeigt aber nicht, wie verbreitet das Problem ist."
+  },
+  {
+    id: 8, block: 2, type: "single",
+    prompt: "Ein Konto hat einen blauen Haken. Was sagt der Haken in erster Linie aus?",
+    options: [
+      { text: "Jeder Beitrag des Kontos wurde auf Richtigkeit geprüft." },
+      { text: "Das Konto wurde von der Plattform als echt bzw. als bestimmte Person oder Organisation bestätigt, bei manchen Plattformen auch gegen Bezahlung.", correct: true },
+      { text: "Das Konto gehört einem Schweizer Medium." },
+      { text: "Das Konto darf keine Meinungen veröffentlichen." }
+    ],
+    explanation: "Ein Haken sagt etwas über das Konto, nicht über den einzelnen Beitrag. Als Orientierung hilft er, ersetzt aber die Prüfung des Inhalts nicht."
+  },
+  {
+    id: 9, block: 2, type: "single",
+    prompt: "Du siehst ein sehr realistisches Video, in dem eine bekannte Person etwas Überraschendes sagt. Was ist der beste erste Schritt?",
+    options: [
+      { text: "Sofort teilen, damit es andere auch sehen." },
+      { text: "Die Kommentare lesen: Wenn viele es glauben, stimmt es." },
+      { text: "Die Quelle des Videos suchen und prüfen, ob seriöse Medien darüber berichten.", correct: true },
+      { text: "Auf die Bildqualität achten: Wenn es echt aussieht, ist es echt." }
+    ],
+    explanation: "Realistisch aussehende Inhalte können KI-generiert sein. Vorsicht ist berechtigt: Prüfe zuerst, woher das Video stammt und ob seriöse Medien darüber berichten. Wie viele Menschen sich Sorgen machen, was im Internet echt ist, zeigt die nächste Frage."
+  },
+  {
+    id: 10, block: 3, type: "slider",
+    prompt: "Wie viel Prozent der Befragten weltweit sind besorgt, was im Internet echt und was falsch ist?",
+    answer: 62, tolerance: 5,
+    explanation: "62 % sind besorgt, 4 Prozentpunkte mehr als im Vorjahr (Egan et al., 2026, S. 18). Die Unsicherheit ist also kein Randphänomen."
+  },
+  {
+    id: 11, block: 3, type: "single",
+    prompt: "Du willst dich zu einem Konflikt ausgewogen informieren. Welche Auswahl passt am besten?",
+    options: [
+      { text: "Drei Beiträge desselben Creators, dem du schon folgst." },
+      { text: "Eine Meldung eines öffentlich-rechtlichen Mediums, ein internationales Medium und eine Stimme aus der betroffenen Region, als Einzelperspektive eingeordnet.", correct: true },
+      { text: "Nur die Videos mit den meisten Likes." },
+      { text: "Nur Beiträge, die deine Meinung bestätigen." }
+    ],
+    explanation: "Tully et al. (2022, S. 1600) verlangen, die eigenen Voreingenommenheiten zu erkennen und eine Nachrichtenauswahl aus unterschiedlichen Quellen zusammenzustellen. Das meint Ausgewogenheit."
+  },
+  {
+    id: 12, block: 3, type: "single",
+    prompt: "Dich belasten Kriegsvideos stark. Welche Reaktion passt am besten zu bewusster News-Nutzung?",
+    options: [
+      { text: "Alle Nachrichten dauerhaft meiden." },
+      { text: "Feste Zeitfenster setzen, Quellen mit Einordnung statt Rohvideos wählen und bewusst Pausen machen.", correct: true },
+      { text: "Nur noch Videos von Betroffenen anschauen." },
+      { text: "Die Kommentare lesen, um sich besser zu fühlen." }
+    ],
+    explanation: "Pausen sind legitim, dauerhaftes Meiden führt aber zu Informationsverlust. Tully et al. (2022, S. 1600) sprechen von aktiver Steuerung des eigenen News-Konsums. Dazu gehört auch, gezielt nach Einordnung und guten Nachrichten zu suchen."
+  },
+  {
+    id: 13, block: 3, type: "truefalse",
+    prompt: "Wahr oder falsch: Wenn ein Beitrag stark emotional ist, ist er automatisch falsch.",
+    options: [
+      { text: "Wahr" },
+      { text: "Falsch", correct: true }
+    ],
+    explanation: "Emotionen sagen nichts über den Wahrheitsgehalt aus. Berichte mit Betroffenen können wichtig und korrekt sein. Sie sollten aber durch einen Überblick mit Zahlen und Einordnung ergänzt werden, damit aus einem Einzelschicksal kein verzerrtes Gesamtbild entsteht."
+  },
+  {
+    id: 14, block: 3, type: "slider",
+    prompt: "Wie viele Menschen in der Schweiz bezahlen für Online-News?",
+    answer: 19, tolerance: 5,
+    explanation: "19 % zahlen für Online-News, 3 Prozentpunkte weniger als im Vorjahr (Egan et al., 2026, S. 117). Guter Journalismus kostet Geld und wird in der Schweiz aus mehreren Quellen finanziert, etwa Werbung, Abos und Abgaben."
+  },
+  {
+    id: 15, block: 3, type: "single",
+    prompt: "Wie wird die SRG (zum Beispiel SRF) überwiegend finanziert?",
+    options: [
+      { text: "Über Bundessteuern" },
+      { text: "Über die Haushaltsabgabe (frühere Radio- und Fernsehgebühr), ergänzt durch kommerzielle Einnahmen", correct: true },
+      { text: "Ausschliesslich über Werbung" },
+      { text: "Über Spenden" }
+    ],
+    explanation: "Die SRG finanziert sich überwiegend über die Haushaltsabgabe, dazu kommen kommerzielle Einnahmen. Über die Höhe dieser Abgabe wurde abgestimmt: 62 % lehnten eine Senkung von 335 auf 200 Franken ab (Egan et al., 2026, S. 116). Zu wissen, wer ein Medium bezahlt, gehört zum Context (Tully et al., 2022, S. 1593)."
+  }
+];
+
+const TAKEAWAYS = [
+  "Dein Feed ist kein Zufall: Du kannst ihn steuern.",
+  "Frage dich bei jedem Beitrag: Nachricht, Meinung oder Gefühl?",
+  "Ein Haken prüft das Konto, nicht den Inhalt.",
+  "Informiere dich aus mehreren Quellen und mach bewusst Pausen, statt dich zurückzuziehen."
+];
+
+const SOURCES = [
+  { text: "Egan, J., Robertson, C. T., Ross Arguedas, A., Newman, N., Nielsen, R. K., Mukherjee, M., & Fletcher, R. (2026). Reuters Institute Digital News Report 2026. Reuters Institute for the Study of Journalism.", url: "https://doi.org/10.60625/risj-4vgf-s811" },
+  { text: "Tully, M., Maksl, A., Ashley, S., Vraga, E. K., & Craft, S. (2022). Defining and conceptualizing news literacy. Journalism, 23(8), 1589–1606.", url: "https://doi.org/10.1177/14648849211005888" }
+];
+
+const NOTE = "Hinweis: Dies ist ein Schulprojekt der ZHAW (Gruppe 09), keine Studie.";
+</script>
+
+<style>
+  :root {
+    --ink: #1f2937;
+    --muted: #4b5563;
+    --line: #dfe3ea;
+    --line-dark: #c3cad5;
+    --soft: #f5f7fb;
+    --blue: #2563eb;
+    --blue-dark: #1e40af;
+    --blue-soft: #e8f0ff;
+    --green: #16a34a;
+    --green-dark: #15803d;
+    --green-deep: #14532d;
+    --green-text: #166534;
+    --green-soft: #e8f8ed;
+    --red: #dc2626;
+    --red-dark: #991b1b;
+    --red-text: #991b1b;
+    --red-soft: #fdecec;
+    /* Blockfarbe, wird pro Block überschrieben */
+    --c: #2563eb; --c-dark: #1e40af; --c-soft: #e8f0ff; --c-text: #1e3a8a;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: #fff;
+    color: var(--ink);
+    font-family: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.55;
+  }
+  main { max-width: 640px; margin: 0 auto; padding: 1.25rem 1.1rem 3rem; }
+  h1 { font-size: 2rem; line-height: 1.15; margin: 0 0 .75rem; font-weight: 800; }
+  h2 { font-size: 1.3rem; line-height: 1.3; margin: 0 0 1rem; font-weight: 800; }
+  p { margin: 0 0 1rem; }
+  a { color: var(--blue-dark); }
+  [tabindex="-1"]:focus { outline: none; }
+  :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+
+  /* ---------- 3D-Buttons ---------- */
+  .btn {
+    --b: var(--blue); --bd: var(--blue-dark);
+    display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+    min-height: 52px; padding: .75rem 1.75rem; margin-bottom: 5px;
+    border: 0; border-radius: 14px;
+    background: var(--b); color: #fff;
+    font: inherit; font-weight: 800; letter-spacing: .02em;
+    box-shadow: 0 5px 0 var(--bd);
+    cursor: pointer;
+    transition: transform .08s ease, box-shadow .08s ease, filter .15s ease;
+  }
+  @media (hover: hover) { .btn:hover { filter: brightness(1.07); } }
+  .btn:active { transform: translateY(5px); box-shadow: 0 0 0 var(--bd); }
+  .btn-ok { --b: var(--green-dark); --bd: var(--green-deep); }
+  .btn-bad { --b: var(--red); --bd: var(--red-dark); }
+  .btn-ghost { --b: #fff; --bd: var(--line-dark); color: var(--blue-dark); border: 2px solid var(--line-dark); }
+  @media (hover: hover) { .btn-ghost:hover { filter: none; background: var(--soft); } }
+  .actions { margin-top: 1.5rem; }
+  @media (max-width: 559px) { .actions .btn { width: 100%; } }
+
+  /* ---------- Alex ---------- */
+  .alex { position: relative; flex: none; width: 76px; }
+  .alex svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .alex-lg { width: 150px; }
+  .alex-md { width: 96px; }
+  .alex-sm { width: 70px; }
+  .alex .eyes { transform-box: fill-box; transform-origin: center; animation: blink 4.5s infinite; }
+  .alex.idle svg { animation: bob 2.8s ease-in-out infinite; }
+  .alex.react-happy svg { animation: hop .8s ease-out both, bob 2.8s ease-in-out .8s infinite; transform-origin: 50% 100%; }
+  .alex.react-sad svg { animation: wobble .9s ease-in-out both; transform-origin: 50% 100%; }
+  .alex.pop svg { animation: popin .7s cubic-bezier(.2,.9,.3,1.3) both, bob 2.8s ease-in-out .7s infinite; transform-origin: 50% 100%; }
+  .alex .spark { transform-box: fill-box; transform-origin: center; animation: twinkle 1.6s ease-in-out infinite; }
+  .alex .sweat { animation: drip 2.2s ease-in infinite; }
+
+  @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+  @keyframes blink { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
+  @keyframes hop {
+    0% { transform: translateY(0) scale(1); }
+    25% { transform: translateY(-18px) scale(1.04, .97); }
+    50% { transform: translateY(0) scale(1.07, .92); }
+    70% { transform: translateY(-6px) scale(1); }
+    100% { transform: translateY(0); }
+  }
+  @keyframes wobble {
+    0% { transform: rotate(0); } 20% { transform: rotate(-7deg); } 40% { transform: rotate(5deg); }
+    60% { transform: rotate(-3deg); } 80% { transform: rotate(1.5deg); } 100% { transform: rotate(0); }
+  }
+  @keyframes popin { 0% { transform: scale(.3); opacity: 0; } 60% { transform: scale(1.08); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
+  @keyframes twinkle { 0%, 100% { opacity: .25; transform: scale(.6) rotate(0); } 50% { opacity: 1; transform: scale(1.1) rotate(20deg); } }
+  @keyframes drip { 0%, 60% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(8px); opacity: 0; } }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  @keyframes floaty { 0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); } 50% { transform: translateY(-6px) rotate(var(--r, 0deg)); } }
+  @keyframes badgein { from { opacity: 0; transform: scale(.2); } to { opacity: 1; transform: scale(1); } }
+  @keyframes tick { from { transform: scale(.55); } to { transform: scale(1); } }
+  @keyframes screenin { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  #app.enter { animation: screenin .3s ease-out both; }
+  button, .option, input[type="range"] { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  .feedback { scroll-margin: 1rem; }
+
+  /* Sprechblase */
+  .speaker { display: flex; align-items: flex-end; gap: .75rem; margin-bottom: 1.25rem; }
+  .bubble {
+    position: relative; flex: 1;
+    padding: .65rem .95rem; margin-bottom: 1.1rem;
+    background: #fff; border: 2px solid var(--line); border-bottom-width: 4px; border-radius: 16px;
+    font-weight: 700;
+  }
+  .bubble::before, .bubble::after { content: ""; position: absolute; left: -12px; bottom: 14px; border: 8px solid transparent; }
+  .bubble::before { border-right: 12px solid var(--line); left: -20px; }
+  .bubble::after { border-right: 12px solid #fff; left: -15px; }
+
+  /* ---------- Kopfzeile Frage ---------- */
+  .progress-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .4rem 1rem; font-size: 1rem; }
+  .progress-head strong { color: var(--ink); font-weight: 800; }
+  .chip { display: inline-block; padding: .2rem .7rem; border-radius: 12px; background: var(--c-soft); color: var(--c-text); font-weight: 700; font-size: 1rem; }
+  .bar { position: relative; height: 14px; background: #e8ebf0; border-radius: 999px; margin: .65rem 0 1.4rem; overflow: hidden; }
+  .bar > span { position: relative; display: block; height: 100%; background: var(--c); border-radius: 999px; transition: width .5s ease; }
+  .bar > span::after { content: ""; position: absolute; left: 8px; right: 8px; top: 3px; height: 3px; border-radius: 3px; background: rgba(255,255,255,.4); }
+
+  /* Beitrag als Kasten */
+  .lead { margin: 0 0 .6rem; font-weight: 600; }
+  .post {
+    margin: 0 0 1.25rem; padding: .9rem 1rem;
+    border: 2px solid var(--c); border-bottom-width: 5px; border-radius: 16px;
+    background: var(--c-soft); font-size: 1.1rem;
+  }
+  .type-hint { font-size: 1rem; color: var(--muted); margin: -.5rem 0 1rem; }
+
+  /* ---------- Optionen ---------- */
+  fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  .options { display: grid; gap: .7rem; }
+  .option {
+    position: relative;
+    display: flex; gap: .8rem; align-items: center;
+    padding: .8rem .9rem;
+    background: #fff;
+    border: 2px solid var(--line); border-bottom-width: 5px; border-radius: 16px;
+    transition: transform .08s ease, border-color .15s ease, background .15s ease;
+  }
+  .option input {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    margin: 0; opacity: 0; cursor: pointer; z-index: 1;
+  }
+  @media (hover: hover) { .option:not(.is-checked):hover { border-color: var(--line-dark); background: var(--soft); } }
+  .option:active { transform: translateY(2px); }
+  .option.has-focus, .option:has(input:focus-visible) { outline: 3px solid var(--blue); outline-offset: 2px; }
+  .option .letter {
+    flex: none; display: grid; place-items: center;
+    width: 2.1rem; height: 2.1rem;
+    border: 2px solid var(--line); border-radius: 10px;
+    font-weight: 800; color: var(--muted); background: #fff;
+  }
+  .option .otext { flex: 1; }
+  .option .tag { display: block; font-size: 1rem; font-weight: 800; margin-top: .2rem; }
+  .option .tag:empty { display: none; }
+  .option .indicator {
+    flex: none; width: 26px; height: 26px;
+    border: 2px solid var(--line-dark); background: #fff;
+    display: grid; place-items: center; color: #fff; font-weight: 900; font-size: 1rem; line-height: 1;
+  }
+  .option .indicator.round { border-radius: 50%; }
+  .option .indicator.square { border-radius: 8px; }
+  .option.is-checked { border-color: var(--blue); background: var(--blue-soft); }
+  .option.is-checked .letter { border-color: var(--blue); background: var(--blue); color: #fff; }
+  .option.is-checked .indicator { border-color: var(--blue); background: var(--blue); }
+  .option.is-checked .indicator.round::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: #fff; }
+  .option.is-checked .indicator.square::after { content: "✓"; }
+  .option.is-checked .indicator { animation: tick .22s cubic-bezier(.2,.9,.3,1.4); }
+
+  .locked .option { cursor: default; }
+  .locked .option input { cursor: default; }
+  .locked .option:hover { background: #fff; border-color: var(--line); }
+  .locked .option:active { transform: none; }
+  .locked .option .indicator { display: none; }
+  .locked .option.is-checked { background: #fff; border-color: var(--line); }
+  .locked .option.is-checked .letter { background: #fff; color: var(--muted); border-color: var(--line); }
+  .locked .option.is-correct { border-color: var(--green); background: var(--green-soft); }
+  .locked .option.is-correct .letter { border-color: var(--green); background: var(--green); color: #fff; }
+  .locked .option.is-correct .tag { color: var(--green-text); }
+  .locked .option.is-wrong { border-color: var(--red); border-style: dashed; background: var(--red-soft); }
+  .locked .option.is-wrong .letter { border-color: var(--red); background: var(--red); color: #fff; }
+  .locked .option.is-wrong .tag { color: var(--red-text); }
+
+  .hint { color: var(--red-text); font-weight: 700; margin: .75rem 0 0; }
+  .hint:empty { display: none; }
+
+  /* ---------- Schätzfrage ---------- */
+  .slider-wrap { padding: .25rem 0 .5rem; }
+  .slider-label { display: block; font-weight: 700; margin-bottom: .4rem; text-align: center; }
+  .slider-row { display: flex; align-items: center; justify-content: center; gap: 1.25rem; margin-bottom: 1rem; }
+  .slider-value {
+    min-width: 6.5rem; text-align: center;
+    font-size: 2.4rem; font-weight: 800; color: var(--blue-dark);
+  }
+  .step-btn {
+    width: 48px; height: 48px; margin-bottom: 4px;
+    border: 2px solid var(--line-dark); border-radius: 14px;
+    background: #fff; color: var(--blue-dark);
+    font: inherit; font-size: 1.6rem; font-weight: 800; line-height: 1;
+    box-shadow: 0 4px 0 var(--line-dark); cursor: pointer;
+  }
+  .step-btn:active { transform: translateY(4px); box-shadow: none; }
+  .step-btn:disabled { opacity: .45; cursor: default; transform: none; box-shadow: 0 4px 0 var(--line-dark); }
+  input[type="range"] {
+    --val: 50%;
+    -webkit-appearance: none; appearance: none;
+    display: block; width: 100%; height: 16px; margin: 1rem 0 .5rem;
+    border-radius: 999px;
+    background: linear-gradient(to right, var(--blue) 0 var(--val), #e3e7ee var(--val) 100%);
+    cursor: pointer;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none;
+    width: 34px; height: 34px; border-radius: 50%;
+    background: #fff; border: 3px solid var(--blue);
+    box-shadow: 0 4px 0 var(--blue-dark);
+  }
+  input[type="range"]::-moz-range-thumb {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: #fff; border: 3px solid var(--blue);
+    box-shadow: 0 4px 0 var(--blue-dark);
+  }
+  input[type="range"]::-moz-range-track { background: transparent; }
+  input[type="range"]:disabled { cursor: default; opacity: .75; }
+  .scale-ticks { display: flex; justify-content: space-between; font-size: 1rem; color: var(--muted); }
+  .key-hint { font-size: 1rem; color: var(--muted); text-align: center; margin: .75rem 0 0; }
+  @media (hover: none) and (pointer: coarse) { .key-hint { display: none; } }
+  .key-hint kbd {
+    display: inline-block; min-width: 1.7em; padding: 0 .35em;
+    border: 2px solid var(--line-dark); border-bottom-width: 3px; border-radius: 6px;
+    font: inherit; font-weight: 700; background: #fff; text-align: center;
+  }
+  .result-scale { position: relative; height: 5rem; margin: 1.25rem 0 .25rem; }
+  .result-scale .track { position: absolute; left: 0; right: 0; top: 2.15rem; height: 10px; background: #e3e7ee; border-radius: 999px; }
+  .result-scale .band { position: absolute; top: 1.9rem; height: 20px; background: var(--green-soft); border: 2px solid var(--green); border-radius: 8px; }
+  .result-scale .mark { position: absolute; transform: translateX(-50%); font-size: 1rem; font-weight: 800; white-space: nowrap; }
+  .result-scale .mark::after { content: ""; position: absolute; left: 50%; width: 4px; margin-left: -2px; border-radius: 2px; background: currentColor; }
+  .result-scale .mark.correct { top: 3.2rem; color: var(--green-text); }
+  .result-scale .mark.correct::after { bottom: 100%; height: 1.2rem; }
+  .result-scale .mark.user { top: 0; color: var(--blue-dark); }
+  .result-scale .mark.user::after { top: 100%; height: .95rem; }
+
+  /* ---------- Rückmeldung ---------- */
+  .feedback {
+    margin-top: 1.5rem; padding: 1.1rem 1.1rem 1.25rem;
+    border: 2px solid; border-bottom-width: 5px; border-radius: 18px;
+    animation: rise .35s ease-out both;
+  }
+  .feedback.ok { background: var(--green-soft); border-color: var(--green); }
+  .feedback.bad { background: var(--red-soft); border-color: var(--red); }
+  .fb-head { display: flex; align-items: center; gap: .9rem; margin-bottom: .75rem; }
+  .verdict { font-size: 1.45rem; font-weight: 800; margin: 0; }
+  .feedback.ok .verdict { color: var(--green-text); }
+  .feedback.bad .verdict { color: var(--red-text); }
+  .alex-line { margin: .1rem 0 0; font-weight: 700; color: var(--ink); }
+  .feedback .label { font-weight: 800; margin: 0 0 .25rem; }
+  .feedback ul { margin: 0 0 1rem; padding-left: 1.25rem; }
+  .feedback .actions { margin-top: 1.1rem; }
+
+  /* ---------- Start ---------- */
+  .hero { display: flex; justify-content: center; margin: .5rem 0 1rem; }
+  .hero .alex { width: 160px; }
+  .notif {
+    position: absolute; z-index: 1;
+    padding: .1rem .5rem; border-radius: 999px;
+    background: var(--red); color: #fff; font-weight: 800; font-size: 1rem;
+    box-shadow: 0 3px 0 var(--red-dark);
+    animation: badgein .4s cubic-bezier(.2,.9,.3,1.4) both, floaty 2.6s ease-in-out infinite;
+  }
+  .scenario { font-size: 1.15rem; }
+  .meta { font-size: 1rem; color: var(--muted); font-weight: 600; }
+  .block-cards { list-style: none; padding: 0; margin: 0 0 1.25rem; display: grid; gap: .6rem; }
+  .block-cards li {
+    display: flex; align-items: center; gap: .75rem;
+    padding: .6rem .8rem; border-radius: 14px;
+    border: 2px solid var(--c); border-bottom-width: 4px; background: var(--c-soft); color: var(--c-text); font-weight: 700;
+  }
+  .num {
+    flex: none; display: grid; place-items: center; width: 2rem; height: 2rem;
+    border-radius: 10px; background: var(--c); color: #fff; font-weight: 800;
+  }
+  .footer-note { font-size: 1rem; color: var(--muted); margin-top: 2.5rem; }
+
+  /* ---------- Auswertung ---------- */
+  .reveal { animation: rise .5s ease-out both; }
+  .result-hero { display: flex; align-items: flex-end; gap: .75rem; margin: .5rem 0 1rem; }
+  .result-hero .bubble { margin-bottom: 2.2rem; font-size: 1.05rem; }
+  .score-card {
+    display: flex; align-items: center; gap: 1.1rem;
+    padding: 1rem 1.1rem; margin-bottom: 1.5rem;
+    border: 2px solid var(--line); border-bottom-width: 5px; border-radius: 18px;
+  }
+  .ring { flex: none; width: 120px; height: 120px; }
+  .ring circle { fill: none; stroke-width: 13; }
+  .ring .ring-track { stroke: #e8ebf0; }
+  .ring .ring-fill { stroke: var(--green); stroke-linecap: round; transform: rotate(-90deg); transform-origin: 60px 60px; transition: stroke-dashoffset 1.3s cubic-bezier(.3,.7,.3,1) .3s; }
+  .ring text { font-family: inherit; fill: var(--ink); font-weight: 800; }
+  .score { font-size: 1.3rem; font-weight: 800; margin: 0; }
+  .block-results { list-style: none; padding: 0; margin: 0 0 1.5rem; display: grid; gap: .7rem; }
+  .block-results li {
+    padding: .8rem .95rem; border-radius: 16px;
+    border: 2px solid var(--c); border-bottom-width: 5px; background: var(--c-soft);
+  }
+  .block-results .bname { display: block; font-weight: 700; color: var(--c-text); }
+  .block-results .rbar { height: 14px; margin: .5rem 0 .35rem; background: #fff; border-radius: 999px; overflow: hidden; }
+  .block-results .rbar span { position: relative; display: block; height: 100%; width: 0; background: var(--c); border-radius: 999px; transition: width 1s cubic-bezier(.3,.7,.3,1); }
+  .block-results .rbar span::after { content: ""; position: absolute; left: 8px; right: 8px; top: 3px; height: 3px; border-radius: 3px; background: rgba(255,255,255,.4); }
+  .block-results .rate { display: block; font-weight: 800; }
+  .takeaways { list-style: none; padding: 0; margin: 0; display: grid; gap: .6rem; }
+  .takeaways li {
+    display: flex; gap: .75rem; align-items: flex-start;
+    padding: .75rem .9rem; border: 2px solid var(--line); border-bottom-width: 4px; border-radius: 14px; background: #fff;
+    font-weight: 600;
+  }
+  .takeaways .num { --c: var(--blue); }
+  .sources { font-size: 1rem; color: var(--muted); border-top: 2px solid var(--line); margin-top: 2.5rem; padding-top: 1rem; }
+  .sources h2 { font-size: 1.05rem; }
+  .sources ul { padding-left: 1.1rem; }
+  .sources li { margin-bottom: .6rem; overflow-wrap: anywhere; }
+
+  @media (min-width: 700px) {
+    main { padding-top: 2.5rem; }
+    h1 { font-size: 2.4rem; }
+    .alex-sm { width: 80px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<main id="app"></main>
+<noscript><p style="max-width:640px;margin:2rem auto;padding:0 1.25rem">Diese Lerneinheit braucht JavaScript. Bitte aktiviere JavaScript im Browser.</p></noscript>
+
+<script>
+/* =====================================================================
+   LOGIK (Rendering und Auswertung). Für Textänderungen nicht nötig.
+   ===================================================================== */
+(function () {
+  "use strict";
+
+  const app = document.getElementById("app");
+  const LETTERS = ["A", "B", "C", "D", "E", "F"];
+  const REDUCED = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const state = { run: [], index: 0, results: {}, lastPct: 0 };
+  let activeSlider = null;
+
+  // Farben pro Block (Akzent, Schatten, Hintergrund, Text)
+  const BLOCK_THEME = {
+    1: ["#2563eb", "#1e40af", "#e8f0ff", "#1e3a8a"],
+    2: ["#7c3aed", "#5b21b6", "#f1eaff", "#5b21b6"],
+    3: ["#f97316", "#c2410c", "#fff1e6", "#9a3412"]
+  };
+  function themeStyle(blockId) {
+    const t = BLOCK_THEME[blockId];
+    return "--c:" + t[0] + ";--c-dark:" + t[1] + ";--c-soft:" + t[2] + ";--c-text:" + t[3];
+  }
+
+  // Sprüche von Alex
+  const LINES = {
+    thinking: ["Hmm, was meinst du?", "Hilf mir kurz: Was stimmt hier?", "Da bin ich mir unsicher …", "Was würdest du sagen?", "Okay, und hier? Was denkst du?"],
+    estimate: ["Schätz mal! Was glaubst du?", "Keine Ahnung … wie viele sind es wohl?", "Rate mit mir: Wie hoch ist der Anteil?"],
+    correct: ["Juhu, das hilft mir!", "Genau so! Danke dir.", "Super, jetzt versteh ich's.", "Yes! Das merk ich mir."],
+    wrong: ["Oh, das hätte ich auch gedacht …", "Hmm, gar nicht so einfach.", "Okay, gut zu wissen!", "Knapp daneben, aber jetzt weiss ich's."]
+  };
+  const pick = (arr, n) => arr[n % arr.length];
+
+  // ---------- Hilfsfunktionen ----------
+  function el(tag, attrs, children) {
+    const node = document.createElement(tag);
+    if (attrs) {
+      for (const [k, v] of Object.entries(attrs)) {
+        if (v === null || v === undefined || v === false) continue;
+        if (k === "class") node.className = v;
+        else if (k === "text") node.textContent = v;
+        else if (k === "html") node.innerHTML = v;
+        else if (k.startsWith("on")) node.addEventListener(k.slice(2), v);
+        else node.setAttribute(k, v === true ? "" : v);
+      }
+    }
+    (children || []).forEach(c => { if (c) node.append(c); });
+    return node;
+  }
+
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function blockOf(q) { return BLOCKS.find(b => b.id === q.block); }
+  function blockLabel(b) { return "Block " + b.id + " – " + b.title + " (" + b.focus + ")"; }
+
+  function show(nodes, focusTarget, theme) {
+    activeSlider = null;
+    app.setAttribute("style", theme || themeStyle(1));
+    app.replaceChildren(...nodes.filter(Boolean));
+    // sanfter Bildschirmwechsel
+    app.classList.remove("enter");
+    void app.offsetWidth;
+    app.classList.add("enter");
+    window.scrollTo(0, 0);
+    if (focusTarget) focusTarget.focus();
+  }
+
+  // ---------- Alex (SVG-Figur) ----------
+  // Stimmungen: neutral, thinking, happy, sad, stressed, celebrate, okay, unsure
+  function alexSVG(mood) {
+    const ink = "#2b1d16", hair = "#4b2e1f", skin = "#f8cfa8", skinDark = "#eab48a";
+    const P = (d, w) => '<path d="' + d + '" fill="none" stroke="' + ink + '" stroke-width="' + (w || 3.2) + '" stroke-linecap="round" stroke-linejoin="round"/>';
+    const dotEyes = (dy) => '<g class="eyes">' +
+      '<ellipse cx="46" cy="' + (57 + dy) + '" rx="4.6" ry="5.6" fill="' + ink + '"/><circle cx="47.6" cy="' + (54.8 + dy) + '" r="1.7" fill="#fff"/>' +
+      '<ellipse cx="74" cy="' + (57 + dy) + '" rx="4.6" ry="5.6" fill="' + ink + '"/><circle cx="75.6" cy="' + (54.8 + dy) + '" r="1.7" fill="#fff"/></g>';
+    const happyEyes = P("M39.5 59 Q46 50.5 52.5 59") + P("M67.5 59 Q74 50.5 80.5 59");
+    const wideEyes = '<g class="eyes"><circle cx="46" cy="57" r="7.5" fill="#fff" stroke="' + ink + '" stroke-width="2.4"/><circle cx="46" cy="58" r="3.4" fill="' + ink + '"/>' +
+      '<circle cx="74" cy="57" r="7.5" fill="#fff" stroke="' + ink + '" stroke-width="2.4"/><circle cx="74" cy="58" r="3.4" fill="' + ink + '"/></g>';
+    const brows = {
+      neutral: P("M39 44.5 Q46 41.5 53 44.5", 3) + P("M67 44.5 Q74 41.5 81 44.5", 3),
+      raised: P("M39 44.5 Q46 41.5 53 44.5", 3) + P("M67 40 Q74 36 81 40", 3),
+      happy: P("M39 42 Q46 38 53 42", 3) + P("M67 42 Q74 38 81 42", 3),
+      worried: P("M39 45.5 Q46 44 52.5 40.5", 3) + P("M67.5 40.5 Q74 44 81 45.5", 3)
+    };
+    const mouths = {
+      neutral: P("M53 72 Q60 76.5 67 72"),
+      thinking: P("M55 74.5 Q61 72 66.5 74"),
+      open: '<path d="M47 69.5 Q60 88 73 69.5 Z" fill="#7a2e2e" stroke="' + ink + '" stroke-width="2.6" stroke-linejoin="round"/>' +
+            '<path d="M53.5 77.5 Q60 83.5 66.5 77.5 Q60 80 53.5 77.5 Z" fill="#f87171"/>',
+      sad: P("M51.5 77.5 Q60 70 68.5 77.5"),
+      wavy: P("M49 75 q2.75 -3.2 5.5 0 t5.5 0 t5.5 0 t5.5 0", 2.8),
+      smile: P("M49.5 70.5 Q60 80 70.5 70.5"),
+      flat: P("M54 74.5 L66 74.5")
+    };
+    const sweat = '<path class="sweat" d="M92 35 q5.5 8.5 0 11.5 q-5.5 -3 0 -11.5 Z" fill="#7dd3fc" stroke="#38bdf8" stroke-width="1.2"/>';
+    const star = (x, y, s, c, d) => '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><path class="spark" style="animation-delay:' + (d || 0) + 's" d="M0 -8 L2.2 -2.2 L8 0 L2.2 2.2 L0 8 L-2.2 2.2 L-8 0 L-2.2 -2.2 Z" fill="' + c + '"/></g>';
+    const phone = '<rect x="64" y="99" width="20" height="30" rx="4.5" fill="#1f2937"/><rect x="66.5" y="102.5" width="15" height="21" rx="2" fill="#93c5fd"/>' +
+                  '<rect x="68.5" y="105" width="11" height="3" rx="1.5" fill="#fff"/><rect x="68.5" y="110.5" width="8" height="3" rx="1.5" fill="#fff"/>' +
+                  '<circle cx="70" cy="125" r="6.5" fill="' + skin + '" stroke="' + skinDark + '" stroke-width="1.5"/>';
+
+    const M = {
+      neutral:   { eyes: dotEyes(0), brows: brows.neutral, mouth: mouths.neutral },
+      thinking:  { eyes: dotEyes(-2.5), brows: brows.raised, mouth: mouths.thinking },
+      happy:     { eyes: happyEyes, brows: brows.happy, mouth: mouths.open, blush: .6 },
+      sad:       { eyes: dotEyes(1), brows: brows.worried, mouth: mouths.sad, extra: sweat },
+      stressed:  { eyes: wideEyes, brows: brows.worried, mouth: mouths.wavy, extra: sweat, front: phone },
+      celebrate: { eyes: happyEyes, brows: brows.happy, mouth: mouths.open, blush: .65,
+                   extra: star(10, 30, 1.2, "#facc15") + star(110, 22, 1, "#f97316", .4) + star(4, 82, .8, "#7c3aed", .8) + star(114, 76, .9, "#22c55e", 1.2) },
+      okay:      { eyes: dotEyes(0), brows: brows.happy, mouth: mouths.smile, blush: .5 },
+      unsure:    { eyes: dotEyes(0), brows: brows.worried, mouth: mouths.flat, extra: sweat }
+    };
+    const m = M[mood] || M.neutral;
+    return '<svg viewBox="0 0 120 132" aria-hidden="true" focusable="false">' +
+      // Körper (Hoodie) mit leichtem 3D-Schatten
+      '<path d="M20 132 C20 104 37 90 60 90 C83 90 100 104 100 132 Z" fill="#0f9488"/>' +
+      '<path d="M24 132 C24 107 39 94 60 94 C81 94 96 107 96 132 Z" fill="#14b8a6"/>' +
+      '<path d="M46 92 Q60 104 74 92" fill="none" stroke="#0f766e" stroke-width="3.5" stroke-linecap="round"/>' +
+      '<path d="M54 99 L53 113 M66 99 L67 113" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>' +
+      '<g class="head">' +
+        '<circle cx="23" cy="59" r="7.5" fill="' + skinDark + '"/><circle cx="97" cy="59" r="7.5" fill="' + skinDark + '"/>' +
+        '<circle cx="60" cy="56" r="37.5" fill="' + skinDark + '"/>' +
+        '<circle cx="60" cy="54" r="36.5" fill="' + skin + '"/>' +
+        '<path d="M22.5 52 C21 22 44 12 62 13 C85 14 100 28 97.5 52 C90 41 80 35 70 37 C62 30 50 30 43.5 38.5 C35.5 36.5 27.5 43 22.5 52 Z" fill="' + hair + '"/>' +
+        '<path d="M57 15 C54 3 67 0 72 7 C67 7 63.5 10.5 62.5 15.5 Z" fill="' + hair + '"/>' +
+        '<ellipse cx="37" cy="68" rx="7" ry="4.5" fill="#f87171" opacity="' + (m.blush || .35) + '"/>' +
+        '<ellipse cx="83" cy="68" rx="7" ry="4.5" fill="#f87171" opacity="' + (m.blush || .35) + '"/>' +
+        m.brows + m.eyes + m.mouth +
+      '</g>' +
+      (m.front || "") + (m.extra || "") +
+      '</svg>';
+  }
+
+  function alex(mood, size, anim) {
+    return el("div", { class: "alex " + (size || "") + " " + (anim || "idle"), "data-mood": mood, html: alexSVG(mood) });
+  }
+
+  // ---------- Durchgang vorbereiten ----------
+  function newRun() {
+    state.index = 0;
+    state.results = {};
+    state.lastPct = 0;
+    state.run = QUESTIONS.map(q => {
+      if (!q.options) return { q: q, opts: null };
+      // Originalindex merken, dann mischen (Wahr/Falsch bleibt in fester Reihenfolge)
+      const indexed = q.options.map((o, i) => ({ i: i, text: o.text, correct: !!o.correct }));
+      const opts = q.type === "truefalse" ? indexed : shuffle(indexed);
+      opts.forEach((o, pos) => { o.letter = LETTERS[pos]; });
+      return { q: q, opts: opts };
+    });
+  }
+
+  // ---------- Startscreen ----------
+  function renderStart() {
+    const h1 = el("h1", { text: INTRO.title, tabindex: "-1" });
+    const hero = alex("stressed", "", "idle");
+    const badges = [["99+", "-6%", "4%", "-8deg", 0], ["12", "88%", "0%", "6deg", .25], ["!", "-2%", "46%", "-4deg", .5], ["7", "92%", "40%", "8deg", .75]];
+    badges.forEach(([t, l, top, r, d]) => hero.append(el("span", {
+      class: "notif", "aria-hidden": "true", text: t,
+      style: "left:" + l + ";top:" + top + ";--r:" + r + ";animation-delay:" + d + "s," + (d + .4) + "s"
+    })));
+    const list = el("ol", { class: "block-cards" },
+      BLOCKS.map(b => el("li", { style: themeStyle(b.id) }, [
+        el("span", { class: "num", text: String(b.id), "aria-hidden": "true" }),
+        el("span", { text: b.title + " (" + b.focus + ")" })
+      ])));
+    const start = el("button", { class: "btn", type: "button", text: "Start", onclick: () => { newRun(); renderQuestion(); } });
+    show([
+      el("div", { class: "hero" }, [hero]),
+      h1,
+      el("p", { class: "scenario", text: INTRO.scenario }),
+      el("p", { class: "meta", text: INTRO.duration + " · 15 Fragen in drei Blöcken" }),
+      list,
+      el("p", { text: "Wähle bei jeder Frage eine Antwort und klicke auf «Antwort prüfen». Danach siehst du, ob es stimmt, und eine kurze Erklärung." }),
+      el("div", { class: "actions" }, [start]),
+      el("p", { class: "footer-note", text: NOTE })
+    ], h1);
+  }
+
+  // ---------- Frage ----------
+  function renderQuestion() {
+    const item = state.run[state.index];
+    const q = item.q;
+    const total = state.run.length;
+    const num = state.index + 1;
+    const block = blockOf(q);
+
+    const head = el("div", { class: "progress-head" }, [
+      el("span", { class: "chip", text: blockLabel(block) }),
+      el("strong", { text: "Frage " + num + " von " + total })
+    ]);
+    const pct = num / total * 100;
+    const fill = el("span", { style: "width:" + state.lastPct + "%" });
+    const bar = el("div", {
+      class: "bar", role: "progressbar", "aria-label": "Fortschritt",
+      "aria-valuemin": "0", "aria-valuemax": String(total), "aria-valuenow": String(num),
+      "aria-valuetext": "Frage " + num + " von " + total
+    }, [fill]);
+
+    const bubbleText = q.type === "slider" ? pick(LINES.estimate, q.id) : pick(LINES.thinking, q.id);
+    const speaker = el("div", { class: "speaker" }, [
+      alex("thinking", "alex-sm", "idle"),
+      el("p", { class: "bubble", text: bubbleText })
+    ]);
+
+    const qId = "q" + q.id + "-text";
+    const h2 = el("h2", { id: qId, text: q.prompt, tabindex: "-1" });
+    const lead = q.intro ? el("p", { class: "lead", text: q.intro, tabindex: "-1" }) : null;
+    const post = q.quote ? el("blockquote", { class: "post", text: "«" + q.quote + "»" }) : null;
+
+    const typeHints = {
+      single: "Eine Antwort ist richtig.",
+      multi: "Wähle alle zutreffenden Antworten.",
+      truefalse: "Wähle «Wahr» oder «Falsch».",
+      slider: "Stell deine Schätzung mit dem Schieberegler ein."
+    };
+    const typeHint = el("p", { class: "type-hint", text: typeHints[q.type] });
+
+    const hint = el("p", { class: "hint", role: "alert" });
+    const checkBtn = el("button", { class: "btn", type: "submit", text: "Antwort prüfen" });
+    const fbSlot = el("div");
+    const form = el("form", { novalidate: true });
+    const body = q.type === "slider" ? buildSlider(q, qId, () => form.requestSubmit ? form.requestSubmit() : checkBtn.click())
+                                     : buildOptions(q, item.opts, qId);
+    form.append(body.node, hint, el("div", { class: "actions" }, [checkBtn]));
+
+    form.addEventListener("submit", ev => {
+      ev.preventDefault();
+      if (state.results[q.id]) return;
+      const outcome = body.evaluate();
+      if (!outcome) { hint.textContent = "Bitte wähle zuerst eine Antwort."; return; }
+      hint.textContent = "";
+      state.results[q.id] = { correct: outcome.correct, block: q.block };
+      if (activeSlider) activeSlider.locked = true;
+      body.lock(outcome);
+      checkBtn.remove();
+      form.classList.add("locked");
+      const fb = buildFeedback(q, outcome);
+      fbSlot.replaceChildren(fb.node);
+      fb.node.focus({ preventScroll: true });
+      fb.node.scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "nearest" });
+    });
+
+    show([head, bar, speaker, lead, post, h2, typeHint, form, fbSlot], lead || h2, themeStyle(q.block));
+    if (q.type === "slider") activeSlider = body.control;
+    requestAnimationFrame(() => requestAnimationFrame(() => { fill.style.width = pct + "%"; }));
+    state.lastPct = pct;
+  }
+
+  // Einzel-, Mehrfachauswahl und Wahr/Falsch
+  function buildOptions(q, opts, qId) {
+    const multi = q.type === "multi";
+    const name = "q" + q.id;
+    const labels = opts.map(o => {
+      const input = el("input", { type: multi ? "checkbox" : "radio", name: name, value: String(o.i), "aria-label": o.letter + ") " + o.text });
+      const tag = el("span", { class: "tag" });
+      const label = el("label", { class: "option" }, [
+        input,
+        el("span", { class: "letter", text: o.letter, "aria-hidden": "true" }),
+        el("span", { class: "otext" }, [el("span", { text: o.text }), tag]),
+        el("span", { class: "indicator " + (multi ? "square" : "round"), "aria-hidden": "true" })
+      ]);
+      input.addEventListener("focus", () => label.classList.add("has-focus"));
+      input.addEventListener("blur", () => label.classList.remove("has-focus"));
+      return { o: o, input: input, label: label, tag: tag };
+    });
+    const sync = () => labels.forEach(l => l.label.classList.toggle("is-checked", l.input.checked));
+    labels.forEach(l => l.input.addEventListener("change", sync));
+    const fs = el("fieldset", { "aria-labelledby": qId }, [el("div", { class: "options" }, labels.map(l => l.label))]);
+
+    return {
+      node: fs,
+      evaluate() {
+        const chosen = labels.filter(l => l.input.checked).map(l => l.o);
+        if (chosen.length === 0) return null;
+        const right = opts.filter(o => o.correct);
+        const missing = right.filter(o => !chosen.includes(o));
+        const extra = chosen.filter(o => !o.correct);
+        return { correct: missing.length === 0 && extra.length === 0, chosen, right, missing, extra };
+      },
+      lock(outcome) {
+        labels.forEach(l => {
+          l.input.disabled = true;
+          l.label.classList.remove("has-focus");
+          const picked = outcome.chosen.includes(l.o);
+          let tag = "";
+          if (l.o.correct && picked) { l.label.classList.add("is-correct"); tag = "✓ Richtig gewählt"; }
+          else if (l.o.correct) { l.label.classList.add("is-correct"); tag = multi ? "✓ Richtig, aber nicht gewählt" : "✓ Richtige Antwort"; }
+          else if (picked) { l.label.classList.add("is-wrong"); tag = "✗ Deine Wahl, falsch"; }
+          l.tag.textContent = tag;
+          l.input.setAttribute("aria-label", l.o.letter + ") " + l.o.text + (tag ? ". " + tag.replace(/^[✓✗] /, "") : ""));
+        });
+      }
+    };
+  }
+
+  // Schätzfrage
+  function buildSlider(q, qId, submit) {
+    const id = "est-" + q.id;
+    const startValue = 50;
+    const valueOut = el("output", { class: "slider-value", for: id, "aria-hidden": "true", text: startValue + " %" });
+    const range = el("input", {
+      type: "range", id: id, min: "0", max: "100", step: "1", value: String(startValue),
+      "aria-describedby": qId, "aria-valuetext": startValue + " %"
+    });
+    const minus = el("button", { type: "button", class: "step-btn", text: "−", "aria-label": "1 Prozentpunkt weniger" });
+    const plus = el("button", { type: "button", class: "step-btn", text: "+", "aria-label": "1 Prozentpunkt mehr" });
+
+    function set(v) {
+      v = Math.max(0, Math.min(100, Math.round(v)));
+      range.value = String(v);
+      update();
+    }
+    function update() {
+      const v = Number(range.value);
+      valueOut.textContent = v + " %";
+      range.setAttribute("aria-valuetext", v + " %");
+      range.style.setProperty("--val", v + "%");
+    }
+    range.addEventListener("input", update);
+    minus.addEventListener("click", () => set(Number(range.value) - 1));
+    plus.addEventListener("click", () => set(Number(range.value) + 1));
+
+    const ticks = el("div", { class: "scale-ticks", "aria-hidden": "true" },
+      ["0 %", "25 %", "50 %", "75 %", "100 %"].map(t => el("span", { text: t })));
+    const keyHint = el("p", { class: "key-hint", html: "Tipp: <kbd>←</kbd> <kbd>→</kbd> ändern den Wert um 1, mit <kbd>Shift</kbd> um 10. <kbd>Enter</kbd> prüft." });
+    const resultSlot = el("div");
+    const wrap = el("div", { class: "slider-wrap" }, [
+      el("label", { class: "slider-label", for: id, text: "Deine Schätzung" }),
+      el("div", { class: "slider-row" }, [minus, valueOut, plus]),
+      range, ticks, keyHint, resultSlot
+    ]);
+    update();
+
+    return {
+      node: wrap,
+      control: { locked: false, range: range, set: set, submit: submit },
+      evaluate() {
+        const v = Number(range.value);
+        return { correct: Math.abs(v - q.answer) <= q.tolerance, value: v };
+      },
+      lock(outcome) {
+        range.disabled = true; minus.disabled = true; plus.disabled = true;
+        keyHint.remove();
+        const lo = Math.max(0, q.answer - q.tolerance), hi = Math.min(100, q.answer + q.tolerance);
+        const scale = el("div", { class: "result-scale", "aria-hidden": "true" }, [
+          el("div", { class: "track" }),
+          el("div", { class: "band", style: "left:" + lo + "%;width:" + (hi - lo) + "%" }),
+          el("div", { class: "mark user", style: "left:" + clampPct(outcome.value) + "%", text: "Du: " + outcome.value + " %" }),
+          el("div", { class: "mark correct", style: "left:" + clampPct(q.answer) + "%", text: "Richtig: " + q.answer + " %" })
+        ]);
+        resultSlot.replaceChildren(scale);
+      }
+    };
+  }
+  // Beschriftungen am Rand nicht abschneiden
+  function clampPct(v) { return Math.min(90, Math.max(10, v)); }
+
+  // Pfeiltasten steuern den Schieberegler, egal wo der Fokus gerade ist
+  document.addEventListener("keydown", e => {
+    const s = activeSlider;
+    if (!s || s.locked || e.altKey || e.ctrlKey || e.metaKey) return;
+    const t = e.target;
+    if (t && t.tagName === "INPUT" && t.type !== "range") return;
+    const step = e.shiftKey ? 10 : 1;
+    const v = Number(s.range.value);
+    switch (e.key) {
+      case "ArrowRight": case "ArrowUp": s.set(v + step); break;
+      case "ArrowLeft": case "ArrowDown": s.set(v - step); break;
+      case "PageUp": s.set(v + 10); break;
+      case "PageDown": s.set(v - 10); break;
+      case "Home": s.set(0); break;
+      case "End": s.set(100); break;
+      case "Enter":
+        if (t && t.tagName === "BUTTON") return;   // Buttons behalten ihr eigenes Verhalten
+        s.submit(); break;
+      default: return;
+    }
+    e.preventDefault();
+  });
+
+  // Rückmeldung
+  function buildFeedback(q, outcome) {
+    const isLast = state.index === state.run.length - 1;
+    const fmt = o => o.letter + ") " + o.text;
+    const line = outcome.correct ? pick(LINES.correct, q.id) : pick(LINES.wrong, q.id);
+
+    const parts = [el("div", { class: "fb-head" }, [
+      alex(outcome.correct ? "happy" : "sad", "alex-sm", outcome.correct ? "react-happy" : "react-sad"),
+      el("div", null, [
+        el("p", { class: "verdict", text: outcome.correct ? "Richtig" : "Nicht ganz" }),
+        el("p", { class: "alex-line", text: "Alex: «" + line + "»" })
+      ])
+    ])];
+
+    if (q.type === "slider") {
+      parts.push(el("p", { text: "Deine Schätzung: " + outcome.value + " %. Richtiger Wert: " + q.answer + " %. Als richtig gilt eine Abweichung von höchstens " + q.tolerance + " Prozentpunkten." }));
+    } else if (q.type === "multi") {
+      if (outcome.correct) {
+        parts.push(el("p", { text: "Du hast genau die richtigen Antworten gewählt." }));
+      } else {
+        if (outcome.missing.length) {
+          parts.push(el("p", { class: "label", text: "Gefehlt hat:" }));
+          parts.push(el("ul", null, outcome.missing.map(o => el("li", { text: fmt(o) }))));
+        }
+        if (outcome.extra.length) {
+          parts.push(el("p", { class: "label", text: "Zu viel gewählt:" }));
+          parts.push(el("ul", null, outcome.extra.map(o => el("li", { text: fmt(o) }))));
+        }
+      }
+    } else if (!outcome.correct) {
+      parts.push(el("p", { text: "Richtig wäre: " + fmt(outcome.right[0]) }));
+    }
+
+    parts.push(el("p", { class: "label", text: "Erklärung" }));
+    parts.push(el("p", { class: "explanation", text: q.explanation }));
+
+    const next = el("button", {
+      class: "btn " + (outcome.correct ? "btn-ok" : "btn-bad"), type: "button", text: isLast ? "Zur Auswertung" : "Weiter",
+      onclick: () => {
+        if (isLast) renderResults();
+        else { state.index++; renderQuestion(); }
+      }
+    });
+    parts.push(el("div", { class: "actions" }, [next]));
+
+    const node = el("section", {
+      class: "feedback " + (outcome.correct ? "ok" : "bad"),
+      tabindex: "-1", "aria-label": "Rückmeldung"
+    }, parts);
+    // Enter auf der Rückmeldung geht direkt weiter
+    node.addEventListener("keydown", e => { if (e.key === "Enter" && e.target === node) { e.preventDefault(); next.click(); } });
+    return { node };
+  }
+
+  // ---------- Abschluss ----------
+  function renderResults() {
+    const total = state.run.length;
+    const score = Object.values(state.results).filter(r => r.correct).length;
+    const h1 = el("h1", { text: "Geschafft!", tabindex: "-1" });
+
+    let mood, line;
+    if (score >= 12) { mood = "celebrate"; line = "Danke! Jetzt hab ich meinen Feed wieder im Griff."; }
+    else if (score >= 8) { mood = "happy"; line = "Danke, das hilft mir schon richtig weiter!"; }
+    else if (score >= 5) { mood = "okay"; line = "Schon einiges klarer! Ein paar Sachen schau ich mir nochmal an."; }
+    else { mood = "unsure"; line = "Puh, gar nicht so einfach. Spielen wir nochmal?"; }
+
+    const heroAlex = alex(mood, "alex-md", "pop");
+    const hero = el("div", { class: "result-hero" }, [
+      heroAlex,
+      el("p", { class: "bubble reveal", style: "animation-delay:.5s", text: line })
+    ]);
+
+    // Ring mit Punktzahl
+    const C = 2 * Math.PI * 52;
+    const ringWrap = el("div", { "aria-hidden": "true", html:
+      '<svg class="ring" viewBox="0 0 120 120"><circle class="ring-track" cx="60" cy="60" r="52"/>' +
+      '<circle class="ring-fill" cx="60" cy="60" r="52" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + C.toFixed(1) + '"/>' +
+      '<text x="60" y="62" text-anchor="middle" font-size="34" class="ring-num">0</text>' +
+      '<text x="60" y="84" text-anchor="middle" font-size="16" font-weight="700" fill="#4b5563">von ' + total + '</text></svg>' });
+    const scoreCard = el("div", { class: "score-card reveal", style: "animation-delay:.2s" }, [
+      ringWrap,
+      el("p", { class: "score", text: "Du hast " + score + " von " + total + " Fragen richtig beantwortet." })
+    ]);
+
+    const fills = [];
+    const blockItems = BLOCKS.map((b, i) => {
+      const qs = QUESTIONS.filter(q => q.block === b.id);
+      const ok = qs.filter(q => state.results[q.id] && state.results[q.id].correct).length;
+      const pct = Math.round(ok / qs.length * 100);
+      const fill = el("span");
+      fills.push([fill, pct, 900 + i * 350]);
+      return el("li", { class: "reveal", style: themeStyle(b.id) + ";animation-delay:" + (.7 + i * .25) + "s" }, [
+        el("span", { class: "bname", text: blockLabel(b) }),
+        el("div", { class: "rbar", "aria-hidden": "true" }, [fill]),
+        el("span", { class: "rate", text: ok + " von " + qs.length + " richtig (" + pct + " %)" })
+      ]);
+    });
+
+    const again = el("button", { class: "btn btn-ghost", type: "button", text: "Nochmal spielen", onclick: () => { newRun(); renderQuestion(); } });
+
+    const sources = el("footer", { class: "sources" }, [
+      el("h2", { text: "Quellen" }),
+      el("ul", null, SOURCES.map(s => el("li", null, [
+        document.createTextNode(s.text + " "),
+        el("a", { href: s.url, text: s.url, rel: "noopener" })
+      ]))),
+      el("p", { text: NOTE })
+    ]);
+
+    show([
+      hero,
+      h1,
+      scoreCard,
+      el("h2", { text: "Trefferquote pro Block" }),
+      el("ul", { class: "block-results" }, blockItems),
+      el("h2", { text: "Das nimmt Alex mit", style: "margin-top:2rem" }),
+      el("ol", { class: "takeaways" }, TAKEAWAYS.map((t, i) => el("li", { class: "reveal", style: "animation-delay:" + (1.6 + i * .2) + "s" }, [
+        el("span", { class: "num", text: String(i + 1), "aria-hidden": "true" }),
+        el("span", { text: t })
+      ]))),
+      el("div", { class: "actions" }, [again]),
+      sources
+    ], h1);
+
+    // Animationen starten
+    const ringFill = ringWrap.querySelector(".ring-fill");
+    const ringNum = ringWrap.querySelector(".ring-num");
+    const target = C * (1 - score / total);
+    if (REDUCED) {
+      ringFill.setAttribute("stroke-dashoffset", target.toFixed(1));
+      ringNum.textContent = String(score);
+      fills.forEach(([f, p]) => { f.style.width = p + "%"; });
+      return;
+    }
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      ringFill.style.strokeDashoffset = target.toFixed(1);
+      fills.forEach(([f, p, delay]) => setTimeout(() => { f.style.width = p + "%"; }, delay));
+    }));
+    const t0 = performance.now() + 300, dur = 1300;
+    (function count(now) {
+      const k = Math.min(1, Math.max(0, (now - t0) / dur));
+      const eased = 1 - Math.pow(1 - k, 3);
+      ringNum.textContent = String(Math.round(eased * score));
+      if (k < 1) requestAnimationFrame(count);
+    })(performance.now());
+  }
+
+  // iOS: :active-Zustand der Buttons aktivieren
+  document.addEventListener("touchstart", function () {}, { passive: true });
+
+  renderStart();
+})();
+</script>
+</body>
+</html>
