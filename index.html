@@ -521,10 +521,110 @@ const NOTE = "Hinweis: Dies ist ein Schulprojekt der ZHAW (Gruppe 09), keine Stu
   .sources ul { padding-left: 1.1rem; }
   .sources li { margin-bottom: .6rem; overflow-wrap: anywhere; }
 
+  /* ---------- Alex' Stress und Serie ---------- */
+  .status-row { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin: -.5rem 0 1.1rem; }
+  .stress { display: flex; align-items: center; gap: .6rem; font-size: 1rem; font-weight: 700; color: var(--muted); }
+  .stress-bar { width: 130px; height: 12px; background: #e8ebf0; border-radius: 999px; overflow: hidden; flex: none; }
+  .stress-bar span { display: block; height: 100%; border-radius: 999px; background: var(--s, #dc2626); transition: width .9s cubic-bezier(.3,.7,.3,1), background-color .9s ease; }
+  .stress-word { color: var(--ink); }
+  .streak-chip {
+    display: inline-flex; align-items: center; gap: .35rem;
+    padding: .15rem .65rem; border-radius: 999px;
+    background: #fff4e5; color: #9a3412; border: 2px solid #fdba74; border-bottom-width: 3px;
+    font-weight: 800; font-size: 1rem; white-space: nowrap;
+    animation: badgein .35s cubic-bezier(.2,.9,.3,1.4) both;
+  }
+  .streak-chip svg { width: 14px; height: 18px; flex: none; }
+  .notif-dot {
+    position: absolute; z-index: 1; width: 14px; height: 14px; border-radius: 50%;
+    background: var(--red); border: 2px solid #fff; box-shadow: 0 2px 0 var(--red-dark);
+    animation: badgein .3s cubic-bezier(.2,.9,.3,1.4) both, floaty 2.4s ease-in-out infinite;
+  }
+  .notif-dot.gone { animation: flyaway .6s ease-in forwards; }
+  @keyframes flyaway { to { transform: translate(16px, -30px) scale(.2); opacity: 0; } }
+  .fb-chips { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 .9rem; }
+  .fb-chip {
+    display: inline-flex; align-items: center; gap: .35rem;
+    padding: .2rem .7rem; border-radius: 999px; font-weight: 800; font-size: 1rem;
+    background: #fff; border: 2px solid var(--line); border-bottom-width: 3px;
+    animation: badgein .4s cubic-bezier(.2,.9,.3,1.4) both;
+  }
+  .fb-chip.streak { background: #fff4e5; color: #9a3412; border-color: #fdba74; animation-delay: .25s; }
+  .fb-chip.calm { color: var(--green-text); border-color: #86efac; }
+  .stress-compare { padding: .9rem 1rem; margin-bottom: 1.5rem; border: 2px solid var(--line); border-bottom-width: 5px; border-radius: 18px; }
+  .stress-compare h2 { font-size: 1.1rem; margin-bottom: .6rem; }
+  .sc-row { display: grid; grid-template-columns: 4.6rem 1fr auto; align-items: center; gap: .6rem; font-weight: 700; margin-bottom: .45rem; }
+  .sc-row .stress-bar { width: auto; height: 14px; }
+  .best-streak { margin: .35rem 0 0; font-weight: 700; color: #9a3412; }
+  .best-streak svg { width: 14px; height: 18px; vertical-align: -3px; }
+
+  /* ---------- Feed-Karte (Beiträge zum Zuordnen) ---------- */
+  .feed { margin: 0 0 1.1rem; }
+  .feedcard { position: relative; z-index: 2; perspective: 1200px; touch-action: none; cursor: grab; -webkit-user-select: none; user-select: none; }
+  .feedcard.dragging { cursor: grabbing; z-index: 5; }
+  .feedcard.returning { transition: transform .35s cubic-bezier(.2,.9,.3,1.2); }
+  .feedcard.locked { cursor: default; touch-action: auto; }
+  .fc-inner { position: relative; transition: transform .7s cubic-bezier(.3,.7,.3,1); transform-style: preserve-3d; }
+  .feedcard.flipped .fc-inner { transform: rotateY(180deg); }
+  .fc-front, .fc-back {
+    -webkit-backface-visibility: hidden; backface-visibility: hidden;
+    background: #fff; border: 2px solid var(--line); border-bottom-width: 5px; border-radius: 18px;
+  }
+  .feedcard.dragging .fc-front { border-color: var(--c); box-shadow: 0 14px 28px rgba(31, 41, 55, .18); }
+  .fc-front { position: relative; padding: .9rem 1rem .75rem; }
+  .fc-back {
+    position: absolute; inset: 0; transform: rotateY(180deg);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .25rem;
+    padding: 1rem; text-align: center;
+  }
+  .fc-back.ok { background: var(--green-soft); border-color: var(--green); }
+  .fc-back.bad { background: var(--red-soft); border-color: var(--red); }
+  .fc-back .fc-verdict { font-size: 1.5rem; font-weight: 800; margin: 0; }
+  .fc-back.ok .fc-verdict { color: var(--green-text); }
+  .fc-back.bad .fc-verdict { color: var(--red-text); }
+  .fc-back .fc-cat { margin: 0; font-weight: 700; }
+  .fc-head { display: flex; align-items: center; gap: .65rem; margin-bottom: .6rem; }
+  .avatar { flex: none; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: var(--c-soft); border: 2px solid var(--c); }
+  .avatar svg { width: 22px; height: 22px; }
+  .fc-meta { line-height: 1.3; }
+  .fc-meta strong { display: block; }
+  .fc-meta span { font-size: 1rem; color: var(--muted); }
+  .fc-text { font-size: 1.15rem; font-weight: 600; margin: 0 0 .75rem; }
+  .fc-actions { display: flex; gap: 1.2rem; color: var(--muted); }
+  .fc-actions svg { width: 22px; height: 22px; }
+  .stamp {
+    position: absolute; right: .8rem; top: .9rem;
+    max-width: 55%; padding: .1rem .55rem;
+    border: 3px solid var(--blue); border-radius: 8px; background: rgba(255,255,255,.92);
+    color: var(--blue-dark); font-weight: 800; font-size: 1rem; text-transform: uppercase; letter-spacing: .03em; line-height: 1.25;
+    transform: rotate(-7deg);
+  }
+  .stamp:empty { display: none; }
+  .stamp.pop { animation: stamp .32s cubic-bezier(.2,.9,.3,1.4); }
+  @keyframes stamp { from { transform: rotate(-7deg) scale(1.9); opacity: 0; } to { transform: rotate(-7deg) scale(1); opacity: 1; } }
+  .drag-hint { font-size: 1rem; color: var(--muted); text-align: center; margin: .6rem 0 0; }
+  .options.zones { grid-template-columns: 1fr 1fr; }
+  .zones .option { flex-direction: column; align-items: flex-start; gap: .4rem; padding: .7rem .75rem; }
+  .zones .option .indicator { display: none; }
+  .zones .option.drop-target { border-color: var(--c); background: var(--c-soft); transform: scale(1.03); }
+
+  /* ---------- 100 Figuren bei Schätzfragen ---------- */
+  .people { margin: .25rem 0 .25rem; }
+  .people svg { display: block; width: 100%; height: auto; }
+  .people .p { fill: #d9dee6; transition: fill .12s ease; }
+  .people .p.on { fill: var(--blue); }
+  .people .p.was { fill: #bcd0fb; }
+  .people .p.right { fill: var(--green); transition: fill .25s ease; }
+  .people-cap { text-align: center; font-weight: 700; color: var(--muted); margin: .4rem 0 0; }
+  .people-cap strong { color: var(--ink); }
+
   @media (min-width: 700px) {
     main { padding-top: 2.5rem; }
     h1 { font-size: 2.4rem; }
     .alex-sm { width: 80px; }
+  }
+  @media (max-width: 400px) {
+    .stress-bar { width: 90px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -546,8 +646,48 @@ const NOTE = "Hinweis: Dies ist ein Schulprojekt der ZHAW (Gruppe 09), keine Stu
   const app = document.getElementById("app");
   const LETTERS = ["A", "B", "C", "D", "E", "F"];
   const REDUCED = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const state = { run: [], index: 0, results: {}, lastPct: 0 };
+  const state = { run: [], index: 0, results: {}, lastPct: 0, stress: 100, streak: 0, bestStreak: 0 };
   let activeSlider = null;
+  const FEED_QUESTIONS = QUESTIONS.filter(q => q.quote);
+
+  // ---------- Alex' Stress (sinkt mit jeder richtigen Antwort) ----------
+  function stressInfo(level) {
+    if (level >= 66) return { word: "hoch", color: "#dc2626", mood: "stressed" };
+    if (level >= 33) return { word: "mittel", color: "#f97316", mood: "thinking" };
+    return { word: "niedrig", color: "#16a34a", mood: "okay" };
+  }
+  function stressMeter(level) {
+    const fill = el("span");
+    const word = el("span", { class: "stress-word" });
+    const node = el("div", { class: "stress", role: "img" }, [
+      el("span", { text: "Alex' Stress", "aria-hidden": "true" }),
+      el("span", { class: "stress-bar", "aria-hidden": "true" }, [fill]),
+      word
+    ]);
+    function set(v) {
+      const s = stressInfo(v);
+      fill.style.width = Math.max(4, v) + "%";
+      fill.style.setProperty("--s", s.color);
+      word.textContent = s.word;
+      node.setAttribute("aria-label", "Alex' Stress: " + s.word);
+    }
+    set(level);
+    return { node, set };
+  }
+  // Rote Benachrichtigungs-Punkte um Alex: je mehr Stress, desto mehr
+  const DOT_POS = [["-6%", "4%"], ["86%", "0%"], ["-10%", "44%"], ["90%", "40%"]];
+  function addDots(wrap, level) {
+    const n = Math.ceil(level / 25);
+    for (let i = 0; i < n; i++) {
+      wrap.append(el("span", { class: "notif-dot", "aria-hidden": "true", style: "left:" + DOT_POS[i][0] + ";top:" + DOT_POS[i][1] + ";animation-delay:" + (i * .12) + "s," + (i * .3) + "s" }));
+    }
+  }
+  function syncDots(wrap, level) {
+    const n = Math.ceil(level / 25);
+    const dots = [...wrap.querySelectorAll(".notif-dot:not(.gone)")];
+    dots.slice(n).forEach(d => { d.classList.add("gone"); setTimeout(() => d.remove(), 650); });
+  }
+  const FLAME = '<svg viewBox="0 0 14 18" aria-hidden="true"><path d="M7 1C8 5 12 6.5 12 11.2A5 5 0 0 1 2 11.2C2 8.6 3.6 7.4 4.4 5.6C5 7.5 6 8 6.6 8C6 5.5 6.2 3 7 1Z" fill="#f97316"/><path d="M7 9C7.6 10.6 9.4 11.2 9.4 13.2A2.4 2.4 0 0 1 4.6 13.2C4.6 11.8 5.6 11.2 6 10.2C6.4 11 6.8 11.2 7 11.2C6.8 10.4 6.8 9.8 7 9Z" fill="#facc15"/></svg>';
 
   // Farben pro Block (Akzent, Schatten, Hintergrund, Text)
   const BLOCK_THEME = {
@@ -565,7 +705,8 @@ const NOTE = "Hinweis: Dies ist ein Schulprojekt der ZHAW (Gruppe 09), keine Stu
     thinking: ["Hmm, was meinst du?", "Hilf mir kurz: Was stimmt hier?", "Da bin ich mir unsicher …", "Was würdest du sagen?", "Okay, und hier? Was denkst du?"],
     estimate: ["Schätz mal! Was glaubst du?", "Keine Ahnung … wie viele sind es wohl?", "Rate mit mir: Wie hoch ist der Anteil?"],
     correct: ["Juhu, das hilft mir!", "Genau so! Danke dir.", "Super, jetzt versteh ich's.", "Yes! Das merk ich mir."],
-    wrong: ["Oh, das hätte ich auch gedacht …", "Hmm, gar nicht so einfach.", "Okay, gut zu wissen!", "Knapp daneben, aber jetzt weiss ich's."]
+    wrong: ["Oh, das hätte ich auch gedacht …", "Hmm, gar nicht so einfach.", "Okay, gut zu wissen!", "Knapp daneben, aber jetzt weiss ich's."],
+    streak: ["Wow, du bist im Flow!", "Läuft bei dir!", "Unaufhaltsam!", "Noch eine und noch eine!", "Du bist richtig gut darin!"]
   };
   const pick = (arr, n) => arr[n % arr.length];
 
@@ -684,6 +825,9 @@ const NOTE = "Hinweis: Dies ist ein Schulprojekt der ZHAW (Gruppe 09), keine Stu
     state.index = 0;
     state.results = {};
     state.lastPct = 0;
+    state.stress = 100;
+    state.streak = 0;
+    state.bestStreak = 0;
     state.run = QUESTIONS.map(q => {
       if (!q.options) return { q: q, opts: null };
       // Originalindex merken, dann mischen (Wahr/Falsch bleibt in fester Reihenfolge)
@@ -741,16 +885,23 @@ const NOTE = "Hinweis: Dies ist ein Schulprojekt der ZHAW (Gruppe 09), keine Stu
       "aria-valuetext": "Frage " + num + " von " + total
     }, [fill]);
 
-    const bubbleText = q.type === "slider" ? pick(LINES.estimate, q.id) : pick(LINES.thinking, q.id);
-    const speaker = el("div", { class: "speaker" }, [
-      alex("thinking", "alex-sm", "idle"),
-      el("p", { class: "bubble", text: bubbleText })
+    // Alex' Stress und Serie
+    const meter = stressMeter(state.stress);
+    const statusRow = el("div", { class: "status-row" }, [
+      meter.node,
+      state.streak >= 2 ? el("span", { class: "streak-chip", html: FLAME + "<span>Serie: " + state.streak + "</span>" }) : null
     ]);
+
+    const isFeed = !!q.quote;
+    const bubbleText = q.type === "slider" ? pick(LINES.estimate, q.id) : pick(LINES.thinking, q.id);
+    const headAlex = alex(stressInfo(state.stress).mood, "alex-sm", "idle");
+    addDots(headAlex, state.stress);
+    const speaker = isFeed ? null : el("div", { class: "speaker" }, [headAlex, el("p", { class: "bubble", text: bubbleText })]);
 
     const qId = "q" + q.id + "-text";
     const h2 = el("h2", { id: qId, text: q.prompt, tabindex: "-1" });
     const lead = q.intro ? el("p", { class: "lead", text: q.intro, tabindex: "-1" }) : null;
-    const post = q.quote ? el("blockquote", { class: "post", text: "«" + q.quote + "»" }) : null;
+    const feed = isFeed ? buildFeedCard(q) : null;
 
     const typeHints = {
       single: "Eine Antwort ist richtig.",
@@ -765,7 +916,8 @@ const NOTE = "Hinweis: Dies ist ein Schulprojekt der ZHAW (Gruppe 09), keine Stu
     const fbSlot = el("div");
     const form = el("form", { novalidate: true });
     const body = q.type === "slider" ? buildSlider(q, qId, () => form.requestSubmit ? form.requestSubmit() : checkBtn.click())
-                                     : buildOptions(q, item.opts, qId);
+                                     : buildOptions(q, item.opts, qId, feed ? { zones: true, onPick: feed.stampFor } : null);
+    if (feed) feed.connect(body);
     form.append(body.node, hint, el("div", { class: "actions" }, [checkBtn]));
 
     form.addEventListener("submit", ev => {
@@ -779,20 +931,35 @@ const NOTE = "Hinweis: Dies ist ein Schulprojekt der ZHAW (Gruppe 09), keine Stu
       body.lock(outcome);
       checkBtn.remove();
       form.classList.add("locked");
-      const fb = buildFeedback(q, outcome);
+      // Serie und Stress nachführen
+      const before = state.stress;
+      if (outcome.correct) {
+        state.streak++;
+        state.bestStreak = Math.max(state.bestStreak, state.streak);
+        state.stress = Math.max(0, state.stress - 100 / state.run.length);
+      } else {
+        state.streak = 0;
+      }
+      meter.set(state.stress);
+      const newMood = stressInfo(state.stress).mood;
+      if (headAlex.dataset.mood !== newMood) { headAlex.dataset.mood = newMood; headAlex.querySelector("svg").outerHTML = alexSVG(newMood); }
+      syncDots(headAlex, state.stress);
+      if (feed) feed.flip(outcome);
+      const fb = buildFeedback(q, outcome, { streak: state.streak, calmer: state.stress < before });
       fbSlot.replaceChildren(fb.node);
       fb.node.focus({ preventScroll: true });
       fb.node.scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "nearest" });
     });
 
-    show([head, bar, speaker, lead, post, h2, typeHint, form, fbSlot], lead || h2, themeStyle(q.block));
+    show([head, bar, statusRow, speaker, lead, feed && feed.node, h2, typeHint, form, fbSlot], lead || h2, themeStyle(q.block));
     if (q.type === "slider") activeSlider = body.control;
     requestAnimationFrame(() => requestAnimationFrame(() => { fill.style.width = pct + "%"; }));
     state.lastPct = pct;
   }
 
   // Einzel-, Mehrfachauswahl und Wahr/Falsch
-  function buildOptions(q, opts, qId) {
+  function buildOptions(q, opts, qId, mode) {
+    mode = mode || {};
     const multi = q.type === "multi";
     const name = "q" + q.id;
     const labels = opts.map(o => {
@@ -809,11 +976,15 @@ const NOTE = "Hinweis: Dies ist ein Schulprojekt der ZHAW (Gruppe 09), keine Stu
       return { o: o, input: input, label: label, tag: tag };
     });
     const sync = () => labels.forEach(l => l.label.classList.toggle("is-checked", l.input.checked));
-    labels.forEach(l => l.input.addEventListener("change", sync));
-    const fs = el("fieldset", { "aria-labelledby": qId }, [el("div", { class: "options" }, labels.map(l => l.label))]);
+    labels.forEach(l => l.input.addEventListener("change", () => {
+      sync();
+      if (mode.onPick && l.input.checked) mode.onPick(l.o);
+    }));
+    const fs = el("fieldset", { "aria-labelledby": qId }, [el("div", { class: "options" + (mode.zones ? " zones" : "") }, labels.map(l => l.label))]);
 
     return {
       node: fs,
+      labels: labels,
       evaluate() {
         const chosen = labels.filter(l => l.input.checked).map(l => l.o);
         if (chosen.length === 0) return null;
@@ -838,6 +1009,99 @@ const NOTE = "Hinweis: Dies ist ein Schulprojekt der ZHAW (Gruppe 09), keine Stu
     };
   }
 
+  // Feed-Karte: Beitrag wie im Social-Feed, per Ziehen oder Antippen einer Kategorie zuordnen
+  const shortCat = text => text.split(" (")[0];
+  function buildFeedCard(q) {
+    const nr = FEED_QUESTIONS.indexOf(q) + 1;
+    const ICON = {
+      user: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.2" fill="currentColor"/><path d="M3.5 21c0-5 3.8-7.6 8.5-7.6s8.5 2.6 8.5 7.6z" fill="currentColor"/></svg>',
+      heart: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
+      chat: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
+      share: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>'
+    };
+    const stamp = el("span", { class: "stamp", "aria-hidden": "true" });
+    const backVerdict = el("p", { class: "fc-verdict" });
+    const backCat = el("p", { class: "fc-cat" });
+    const back = el("div", { class: "fc-back", "aria-hidden": "true" }, [backVerdict, backCat]);
+    const front = el("div", { class: "fc-front" }, [
+      el("div", { class: "fc-head" }, [
+        el("span", { class: "avatar", html: ICON.user, style: "color:var(--c)" }),
+        el("span", { class: "fc-meta" }, [
+          el("strong", { text: "Beitrag " + nr + " von " + FEED_QUESTIONS.length }),
+          el("span", { text: "in Alex' Feed" })
+        ])
+      ]),
+      el("p", { class: "fc-text", text: "«" + q.quote + "»" }),
+      el("div", { class: "fc-actions", "aria-hidden": "true", html: ICON.heart + ICON.chat + ICON.share }),
+      stamp
+    ]);
+    const card = el("div", { class: "feedcard" }, [el("div", { class: "fc-inner" }, [front, back])]);
+    const hintText = el("p", { class: "drag-hint", text: "Zieh die Karte auf eine Kategorie – oder tipp die Kategorie an." });
+    const node = el("div", { class: "feed" }, [card, hintText]);
+
+    let labels = [];
+    let drag = null;
+    const zoneAt = (x, y) => {
+      const hit = document.elementsFromPoint(x, y).find(e => e.closest && e.closest(".option"));
+      const label = hit && hit.closest(".option");
+      return labels.find(l => l.label === label) || null;
+    };
+    const clearTargets = () => labels.forEach(l => l.label.classList.remove("drop-target"));
+
+    card.addEventListener("pointerdown", e => {
+      if (card.classList.contains("locked") || (e.pointerType === "mouse" && e.button !== 0)) return;
+      drag = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: false, target: null };
+      card.setPointerCapture(e.pointerId);
+      card.classList.remove("returning");
+    });
+    card.addEventListener("pointermove", e => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (!drag.moved && Math.hypot(dx, dy) < 6) return;
+      drag.moved = true;
+      card.classList.add("dragging");
+      card.style.transform = "translate(" + dx + "px," + dy + "px) rotate(" + Math.max(-12, Math.min(12, dx / 18)) + "deg) scale(.96)";
+      const t = zoneAt(e.clientX, e.clientY);
+      if (t !== drag.target) { clearTargets(); if (t) t.label.classList.add("drop-target"); drag.target = t; }
+      // Am Rand automatisch mitscrollen, damit die Kategorien erreichbar sind
+      if (e.clientY > window.innerHeight - 60) window.scrollBy(0, 12);
+      else if (e.clientY < 60) window.scrollBy(0, -12);
+    });
+    const end = e => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const t = e.type === "pointerup" && drag.moved ? zoneAt(e.clientX, e.clientY) : null;
+      drag = null;
+      clearTargets();
+      card.classList.remove("dragging");
+      card.classList.add("returning");
+      card.style.transform = "";
+      if (t && !t.input.disabled) { t.input.checked = true; t.input.dispatchEvent(new Event("change", { bubbles: true })); }
+    };
+    card.addEventListener("pointerup", end);
+    card.addEventListener("pointercancel", end);
+
+    return {
+      node,
+      connect(body) { labels = body.labels; },
+      stampFor(o) {
+        stamp.textContent = shortCat(o.text);
+        stamp.classList.remove("pop"); void stamp.offsetWidth; stamp.classList.add("pop");
+      },
+      flip(outcome) {
+        card.classList.add("locked");
+        hintText.remove();
+        back.classList.add(outcome.correct ? "ok" : "bad");
+        backVerdict.textContent = outcome.correct ? "✓ Richtig zugeordnet" : "✗ Nicht ganz";
+        backCat.textContent = "Das ist: " + outcome.right[0].text;
+        card.classList.add("flipped");
+        // Danach lässt sich die Karte zum Nachlesen wieder umdrehen
+        const flipHint = el("p", { class: "drag-hint", text: "Tipp die Karte an, um sie umzudrehen." });
+        node.append(flipHint);
+        card.addEventListener("click", () => card.classList.toggle("flipped"));
+      }
+    };
+  }
+
   // Schätzfrage
   function buildSlider(q, qId, submit) {
     const id = "est-" + q.id;
@@ -855,11 +1119,26 @@ const NOTE = "Hinweis: Dies ist ein Schulprojekt der ZHAW (Gruppe 09), keine Stu
       range.value = String(v);
       update();
     }
+    // 100 Figürchen: macht Prozentwerte greifbar
+    let svg = '<svg viewBox="0 0 200 66" aria-hidden="true" focusable="false"><defs><symbol id="person-' + q.id + '" viewBox="0 0 10 14">' +
+      '<circle cx="5" cy="3.1" r="2.7"/><path d="M0.8 14 C0.8 8.6 2.8 6.9 5 6.9 C7.2 6.9 9.2 8.6 9.2 14 Z"/></symbol></defs>';
+    for (let i = 0; i < 100; i++) {
+      svg += '<use href="#person-' + q.id + '" class="p" x="' + ((i % 20) * 10 + .5) + '" y="' + (Math.floor(i / 20) * 13.2) + '" width="9" height="12.6"/>';
+    }
+    svg += "</svg>";
+    const people = el("div", { class: "people", html: svg });
+    const figs = [...people.querySelectorAll(".p")];
+    const peopleCap = el("p", { class: "people-cap", "aria-hidden": "true" });
+
     function update() {
       const v = Number(range.value);
       valueOut.textContent = v + " %";
       range.setAttribute("aria-valuetext", v + " %");
       range.style.setProperty("--val", v + "%");
+      if (!range.disabled) {
+        figs.forEach((f, i) => f.setAttribute("class", i < v ? "p on" : "p"));
+        peopleCap.innerHTML = "<strong>" + v + "</strong> von 100 Menschen";
+      }
     }
     range.addEventListener("input", update);
     minus.addEventListener("click", () => set(Number(range.value) - 1));
@@ -872,6 +1151,7 @@ const NOTE = "Hinweis: Dies ist ein Schulprojekt der ZHAW (Gruppe 09), keine Stu
     const wrap = el("div", { class: "slider-wrap" }, [
       el("label", { class: "slider-label", for: id, text: "Deine Schätzung" }),
       el("div", { class: "slider-row" }, [minus, valueOut, plus]),
+      people, peopleCap,
       range, ticks, keyHint, resultSlot
     ]);
     update();
@@ -886,6 +1166,12 @@ const NOTE = "Hinweis: Dies ist ein Schulprojekt der ZHAW (Gruppe 09), keine Stu
       lock(outcome) {
         range.disabled = true; minus.disabled = true; plus.disabled = true;
         keyHint.remove();
+        // Figürchen zeigen jetzt den richtigen Wert (grün), deine Schätzung bleibt hellblau sichtbar
+        figs.forEach((f, i) => {
+          f.style.transitionDelay = REDUCED ? "0s" : (i * 0.012) + "s";
+          f.setAttribute("class", i < q.answer ? "p right" : (i < outcome.value ? "p was" : "p"));
+        });
+        peopleCap.innerHTML = "Wirklich: <strong>" + q.answer + " von 100</strong> · deine Schätzung: " + outcome.value;
         const lo = Math.max(0, q.answer - q.tolerance), hi = Math.min(100, q.answer + q.tolerance);
         const scale = el("div", { class: "result-scale", "aria-hidden": "true" }, [
           el("div", { class: "track" }),
@@ -924,18 +1210,24 @@ const NOTE = "Hinweis: Dies ist ein Schulprojekt der ZHAW (Gruppe 09), keine Stu
   });
 
   // Rückmeldung
-  function buildFeedback(q, outcome) {
+  function buildFeedback(q, outcome, extra) {
+    extra = extra || {};
     const isLast = state.index === state.run.length - 1;
     const fmt = o => o.letter + ") " + o.text;
-    const line = outcome.correct ? pick(LINES.correct, q.id) : pick(LINES.wrong, q.id);
+    const onStreak = outcome.correct && extra.streak >= 3;
+    const line = onStreak ? pick(LINES.streak, extra.streak) : (outcome.correct ? pick(LINES.correct, q.id) : pick(LINES.wrong, q.id));
 
     const parts = [el("div", { class: "fb-head" }, [
-      alex(outcome.correct ? "happy" : "sad", "alex-sm", outcome.correct ? "react-happy" : "react-sad"),
+      alex(outcome.correct ? (onStreak ? "celebrate" : "happy") : "sad", "alex-sm", outcome.correct ? "react-happy" : "react-sad"),
       el("div", null, [
         el("p", { class: "verdict", text: outcome.correct ? "Richtig" : "Nicht ganz" }),
         el("p", { class: "alex-line", text: "Alex: «" + line + "»" })
       ])
     ])];
+    const chips = [];
+    if (extra.calmer) chips.push(el("span", { class: "fb-chip calm", text: "↓ Alex' Stress sinkt" }));
+    if (onStreak) chips.push(el("span", { class: "fb-chip streak", html: FLAME + "<span>" + extra.streak + "er-Serie!</span>" }));
+    if (chips.length) parts.push(el("div", { class: "fb-chips" }, chips));
 
     if (q.type === "slider") {
       parts.push(el("p", { text: "Deine Schätzung: " + outcome.value + " %. Richtiger Wert: " + q.answer + " %. Als richtig gilt eine Abweichung von höchstens " + q.tolerance + " Prozentpunkten." }));
@@ -1004,7 +1296,27 @@ const NOTE = "Hinweis: Dies ist ein Schulprojekt der ZHAW (Gruppe 09), keine Stu
       '<text x="60" y="84" text-anchor="middle" font-size="16" font-weight="700" fill="#4b5563">von ' + total + '</text></svg>' });
     const scoreCard = el("div", { class: "score-card reveal", style: "animation-delay:.2s" }, [
       ringWrap,
-      el("p", { class: "score", text: "Du hast " + score + " von " + total + " Fragen richtig beantwortet." })
+      el("div", null, [
+        el("p", { class: "score", text: "Du hast " + score + " von " + total + " Fragen richtig beantwortet." }),
+        state.bestStreak >= 2 ? el("p", { class: "best-streak", html: FLAME + " Längste Serie: " + state.bestStreak + " richtig in Folge" }) : null
+      ])
+    ]);
+
+    // Alex' Stress vorher und nachher
+    const nowInfo = stressInfo(state.stress);
+    const nowFill = el("span", { style: "width:100%;--s:#dc2626" });
+    const stressCard = el("section", { class: "stress-compare reveal", style: "animation-delay:.45s", "aria-label": "Alex' Stress vorher: hoch, jetzt: " + nowInfo.word }, [
+      el("h2", { text: "Alex' Stress", "aria-hidden": "true" }),
+      el("div", { class: "sc-row", "aria-hidden": "true" }, [
+        el("span", { text: "Vorher" }),
+        el("span", { class: "stress-bar" }, [el("span", { style: "width:100%;--s:#dc2626" })]),
+        el("span", { text: "hoch" })
+      ]),
+      el("div", { class: "sc-row", "aria-hidden": "true" }, [
+        el("span", { text: "Jetzt" }),
+        el("span", { class: "stress-bar" }, [nowFill]),
+        el("span", { class: "stress-word", text: nowInfo.word })
+      ])
     ]);
 
     const fills = [];
@@ -1036,6 +1348,7 @@ const NOTE = "Hinweis: Dies ist ein Schulprojekt der ZHAW (Gruppe 09), keine Stu
       hero,
       h1,
       scoreCard,
+      stressCard,
       el("h2", { text: "Trefferquote pro Block" }),
       el("ul", { class: "block-results" }, blockItems),
       el("h2", { text: "Das nimmt Alex mit", style: "margin-top:2rem" }),
@@ -1051,15 +1364,18 @@ const NOTE = "Hinweis: Dies ist ein Schulprojekt der ZHAW (Gruppe 09), keine Stu
     const ringFill = ringWrap.querySelector(".ring-fill");
     const ringNum = ringWrap.querySelector(".ring-num");
     const target = C * (1 - score / total);
+    const calm = () => { nowFill.style.width = Math.max(4, state.stress) + "%"; nowFill.style.setProperty("--s", nowInfo.color); };
     if (REDUCED) {
       ringFill.setAttribute("stroke-dashoffset", target.toFixed(1));
       ringNum.textContent = String(score);
       fills.forEach(([f, p]) => { f.style.width = p + "%"; });
+      calm();
       return;
     }
     requestAnimationFrame(() => requestAnimationFrame(() => {
       ringFill.style.strokeDashoffset = target.toFixed(1);
-      fills.forEach(([f, p, delay]) => setTimeout(() => { f.style.width = p + "%"; }, delay));
+      fills.forEach(([f, p, delay]) => setTimeout(() => { f.style.width = p + "%"; }, delay + 400));
+      setTimeout(calm, 900);
     }));
     const t0 = performance.now() + 300, dur = 1300;
     (function count(now) {
