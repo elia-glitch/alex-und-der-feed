@@ -560,9 +560,9 @@ const NOTE = "Hinweis: Dies ist ein Schulprojekt der ZHAW (Gruppe 09), keine Stu
 
   /* ---------- Feed-Karte (Beiträge zum Zuordnen) ---------- */
   .feed { margin: 0 0 1.1rem; }
-  .feedcard { position: relative; z-index: 2; perspective: 1200px; touch-action: none; cursor: grab; -webkit-user-select: none; user-select: none; }
-  .feedcard.dragging { cursor: grabbing; z-index: 5; }
-  .feedcard.returning { transition: transform .35s cubic-bezier(.2,.9,.3,1.2); }
+  .feedcard { position: relative; z-index: 2; perspective: 1200px; touch-action: none; cursor: grab; -webkit-user-select: none; user-select: none; transform-origin: 50% 100%; }
+  .feedcard.dragging { cursor: grabbing; z-index: 5; opacity: .6; transition: opacity .15s, transform .1s ease-out; }
+  .feedcard.returning { transition: transform .35s cubic-bezier(.2,.9,.3,1.2), opacity .2s; }
   .feedcard.locked { cursor: default; touch-action: auto; }
   .fc-inner { position: relative; transition: transform .7s cubic-bezier(.3,.7,.3,1); transform-style: preserve-3d; }
   .feedcard.flipped .fc-inner { transform: rotateY(180deg); }
@@ -1050,7 +1050,11 @@ const NOTE = "Hinweis: Dies ist ein Schulprojekt der ZHAW (Gruppe 09), keine Stu
 
     card.addEventListener("pointerdown", e => {
       if (card.classList.contains("locked") || (e.pointerType === "mouse" && e.button !== 0)) return;
-      drag = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: false, target: null };
+      // Unterkante-Mitte der Karte in Seitenkoordinaten merken: Beim Ziehen schwebt die
+      // verkleinerte Karte knapp über dem Finger, damit die Kategorie darunter sichtbar bleibt
+      const r = card.getBoundingClientRect();
+      drag = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: false, target: null,
+        bx: r.left + r.width / 2 + window.scrollX, by: r.bottom + window.scrollY };
       card.setPointerCapture(e.pointerId);
       card.classList.remove("returning");
     });
@@ -1060,7 +1064,8 @@ const NOTE = "Hinweis: Dies ist ein Schulprojekt der ZHAW (Gruppe 09), keine Stu
       if (!drag.moved && Math.hypot(dx, dy) < 6) return;
       drag.moved = true;
       card.classList.add("dragging");
-      card.style.transform = "translate(" + dx + "px," + dy + "px) rotate(" + Math.max(-12, Math.min(12, dx / 18)) + "deg) scale(.96)";
+      const tx = e.clientX - (drag.bx - window.scrollX), ty = e.clientY - 18 - (drag.by - window.scrollY);
+      card.style.transform = "translate(" + tx + "px," + ty + "px) rotate(" + Math.max(-8, Math.min(8, dx / 25)) + "deg) scale(.45)";
       const t = zoneAt(e.clientX, e.clientY);
       if (t !== drag.target) { clearTargets(); if (t) t.label.classList.add("drop-target"); drag.target = t; }
       // Am Rand automatisch mitscrollen, damit die Kategorien erreichbar sind
