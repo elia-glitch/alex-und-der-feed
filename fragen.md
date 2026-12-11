@@ -16,10 +16,10 @@ Dauer: ca. 10 Minuten
 
 Die «For You»-Seite einer Person auf TikTok zeigt fast nur noch Kriegsvideos. Was erklärt das am besten?
 
-- A) Zufall: Die App wählt Videos zufällig aus.
-- B) Der Algorithmus zeigt mehr von dem, womit sich die Person vorher beschäftigt hat (Anschauen, Folgen, Interagieren). **(richtig)**
-- C) Die TikTok-Redaktion entscheidet täglich, welche Themen wichtig sind.
-- D) Alle Nutzer/innen sehen genau denselben Feed.
+- A) Die App wählt die Videos zufällig aus, unabhängig davon, was die Person bisher angeschaut hat.
+- B) Der Algorithmus zeigt mehr davon, weil die Person ähnliche Videos angeschaut oder geteilt hat. **(richtig)**
+- C) Eine TikTok-Redaktion legt jeden Tag von Hand fest, welche Themen auf der «For You»-Seite erscheinen.
+- D) Weil das Thema gerade überall aktuell ist, zeigt TikTok allen Nutzer/innen dieselben Videos dazu.
 
 **Richtige Antwort:** B
 
@@ -63,7 +63,7 @@ Wie viele Menschen in der Schweiz meiden Nachrichten laut Digital News Report 20
 
 **Lösung:** 39 % (als richtig gilt 34–44 %)
 
-**Erklärung:** 39 % der Befragten in der Schweiz vermeiden Nachrichten manchmal oder oft (Egan et al., 2026, S. 117). Weltweit sind es 42 % (Egan et al., 2026, S. 14). Rückzug ist also verbreitet, löst das Problem der Menge aber nicht, weil man dann auch wichtige Informationen verpasst.
+**Erklärung:** 39 % der Befragten in der Schweiz vermeiden Nachrichten manchmal oder oft (Egan et al., 2026, S. 117). Über alle 48 untersuchten Länder und Regionen sind es 42 % (Egan et al., 2026, S. 14). Rückzug ist also verbreitet, löst das Problem der Menge aber nicht: Wer sich kaum noch informiert, weiss im Schnitt am wenigsten über das aktuelle Geschehen (Eisenegger et al., 2025, S. 1).
 
 ## Block 2: Was für ein Beitrag ist das? (Content)
 
@@ -79,8 +79,8 @@ Was ist das?
 
 - A) Nachricht (berichtet Fakten) **(richtig)**
 - B) Meinung (bewertet)
-- C) Emotionalisierte Darstellung (Einzelschicksal)
-- D) Werbung
+- C) Emotionalisierte Darstellung (Einzelschicksal im Zentrum)
+- D) Werbung (bewirbt ein Produkt)
 
 **Richtige Antwort:** A
 
@@ -98,8 +98,8 @@ Was ist das?
 
 - A) Nachricht (berichtet Fakten)
 - B) Meinung (bewertet) **(richtig)**
-- C) Emotionalisierte Darstellung (Einzelschicksal)
-- D) Werbung
+- C) Emotionalisierte Darstellung (Einzelschicksal im Zentrum)
+- D) Werbung (bewirbt ein Produkt)
 
 **Richtige Antwort:** B
 
@@ -117,8 +117,8 @@ Was trifft am ehesten zu?
 
 - A) Nachricht (berichtet Fakten)
 - B) Meinung (bewertet)
-- C) Emotionalisierte Darstellung (Einzelschicksal im Fokus) **(richtig)**
-- D) Werbung
+- C) Emotionalisierte Darstellung (Einzelschicksal im Zentrum) **(richtig)**
+- D) Werbung (bewirbt ein Produkt)
 
 **Richtige Antwort:** C
 
@@ -130,14 +130,14 @@ Was trifft am ehesten zu?
 
 Ein Konto hat einen blauen Haken. Was sagt der Haken in erster Linie aus?
 
-- A) Jeder Beitrag des Kontos wurde auf Richtigkeit geprüft.
-- B) Das Konto wurde von der Plattform als echt bzw. als bestimmte Person oder Organisation bestätigt, bei manchen Plattformen auch gegen Bezahlung. **(richtig)**
-- C) Das Konto gehört einem Schweizer Medium.
-- D) Das Konto darf keine Meinungen veröffentlichen.
+- A) Die Plattform hat die Beiträge des Kontos auf ihre Richtigkeit geprüft und danach freigegeben.
+- B) Die Plattform hat bestätigt, dass das Konto einer bestimmten Person oder Organisation gehört. **(richtig)**
+- C) Das Konto gehört einem Medienhaus, das sich an die journalistischen Regeln halten muss.
+- D) Das Konto hat besonders viele Follower/innen und gilt deshalb als vertrauenswürdig.
 
 **Richtige Antwort:** B
 
-**Erklärung:** Ein Haken sagt etwas über das Konto, nicht über den einzelnen Beitrag. Als Orientierung hilft er, ersetzt aber die Prüfung des Inhalts nicht.
+**Erklärung:** Ein Haken sagt etwas über das Konto, nicht über den einzelnen Beitrag. Auf manchen Plattformen lässt er sich sogar gegen Bezahlung erhalten. Als Orientierung hilft er, ersetzt aber die Prüfung des Inhalts nicht.
 
 ### Frage 9
 
@@ -145,10 +145,10 @@ Ein Konto hat einen blauen Haken. Was sagt der Haken in erster Linie aus?
 
 Du siehst ein sehr realistisches Video, in dem eine bekannte Person etwas Überraschendes sagt. Was ist der beste erste Schritt?
 
-- A) Sofort teilen, damit es andere auch sehen.
-- B) Die Kommentare lesen: Wenn viele es glauben, stimmt es.
+- A) Das Video teilen und die eigenen Follower/innen fragen, ob sie es für echt halten.
+- B) Die Kommentare lesen: Wenn viele Leute es glauben, wird es wohl stimmen.
 - C) Die Quelle des Videos suchen und prüfen, ob seriöse Medien darüber berichten. **(richtig)**
-- D) Auf die Bildqualität achten: Wenn es echt aussieht, ist es echt.
+- D) Genau auf Bild und Ton achten: Wenn alles echt wirkt, ist das Video echt.
 
 **Richtige Antwort:** C
 
@@ -160,7 +160,7 @@ Du siehst ein sehr realistisches Video, in dem eine bekannte Person etwas Überr
 
 *Typ: Schätzfrage mit Schieberegler (0–100 %)*
 
-Wie viel Prozent der Befragten weltweit sind besorgt, was im Internet echt und was falsch ist?
+Wie viel Prozent der Befragten in den 48 Ländern und Regionen des Digital News Report 2026 sind besorgt, was im Internet echt und was falsch ist?
 
 **Lösung:** 62 % (als richtig gilt 57–67 %)
 
@@ -172,10 +172,10 @@ Wie viel Prozent der Befragten weltweit sind besorgt, was im Internet echt und w
 
 Du willst dich zu einem Konflikt ausgewogen informieren. Wie gehst du vor?
 
-- A) Ich schaue mir Beiträge von Creator/innen mit hoher Reichweite an.
+- A) Ich schaue mir Beiträge von Creator/innen mit hoher Reichweite an, weil sie sehr viele Menschen erreichen.
 - B) Ich informiere mich bei mehreren öffentlichen Medien und höre mir Stimmen aus der betroffenen Region an. **(richtig)**
-- C) Ich schaue mir die Videos mit den meisten Likes an.
-- D) Ich schaue mir Beiträge an, die meine Meinung bestätigen.
+- C) Ich schaue mir die Videos mit den meisten Likes an, weil sie offenbar viele Menschen überzeugen.
+- D) Ich schaue mir Beiträge an, die meine Meinung bestätigen, damit ich mich nicht verunsichern lasse.
 
 **Richtige Antwort:** B
 
@@ -187,10 +187,10 @@ Du willst dich zu einem Konflikt ausgewogen informieren. Wie gehst du vor?
 
 Dich belasten Kriegsvideos stark. Welche Reaktion passt am besten zu bewusster News-Nutzung?
 
-- A) Alle Nachrichten dauerhaft meiden.
-- B) Feste Zeitfenster setzen, Quellen mit Einordnung statt Rohvideos wählen und bewusst Pausen machen. **(richtig)**
-- C) Nur noch Videos von Betroffenen anschauen.
-- D) Die Kommentare lesen, um sich besser zu fühlen.
+- A) Alle News-Apps löschen und Nachrichten ab jetzt ganz meiden, um sich zu schützen.
+- B) Feste Zeiten für News setzen, eingeordnete Berichte statt Rohvideos wählen und Pausen machen. **(richtig)**
+- C) Nur noch Videos von Betroffenen anschauen, weil sie am ehrlichsten zeigen, wie es wirklich ist.
+- D) Weiterscrollen und in den Kommentaren nachlesen, wie andere Menschen mit den Videos umgehen.
 
 **Richtige Antwort:** B
 
@@ -225,14 +225,14 @@ Wie viele Menschen in der Schweiz bezahlen für Online-News?
 
 Wie wird die SRG (zum Beispiel SRF) überwiegend finanziert?
 
-- A) Über Bundessteuern
-- B) Über die Haushaltsabgabe (frühere Radio- und Fernsehgebühr), ergänzt durch kommerzielle Einnahmen **(richtig)**
-- C) Ausschliesslich über Werbung
-- D) Über Spenden
+- A) Über Steuern, die der Bund jedes Jahr im Budget für die SRG festlegt
+- B) Über die Radio- und Fernsehabgabe von Haushalten und Unternehmen **(richtig)**
+- C) Über Werbeeinnahmen und Sponsoring, wie die privaten Sender auch
+- D) Über Abonnemente und freiwillige Beiträge des Publikums
 
 **Richtige Antwort:** B
 
-**Erklärung:** Die SRG finanziert sich überwiegend über die Haushaltsabgabe, dazu kommen kommerzielle Einnahmen. Über die Höhe dieser Abgabe wurde abgestimmt: 62 % lehnten eine Senkung von 335 auf 200 Franken ab (Egan et al., 2026, S. 116). Zu wissen, wer ein Medium bezahlt, gehört zum Context (Tully et al., 2022, S. 1593).
+**Erklärung:** Die SRG finanziert sich überwiegend über die Radio- und Fernsehabgabe, die Haushalte und Unternehmen bezahlen. Dazu kommen kommerzielle Einnahmen. Über die Höhe dieser Abgabe wurde abgestimmt: 62 % lehnten eine Initiative ab, die sie pro Haushalt von 335 auf 200 Franken senken wollte (Egan et al., 2026, S. 116). Zu wissen, wer ein Medium bezahlt, gehört zum Context (Tully et al., 2022, S. 1593).
 
 ## Abschluss
 
@@ -248,6 +248,7 @@ Anzeige: Punktestand (x von 15) und Trefferquote pro Block.
 ## Quellen
 
 - Egan, J., Robertson, C. T., Ross Arguedas, A., Newman, N., Nielsen, R. K., Mukherjee, M., & Fletcher, R. (2026). Reuters Institute Digital News Report 2026. Reuters Institute for the Study of Journalism. https://doi.org/10.60625/risj-4vgf-s811
+- Eisenegger, M., Vogler, D., Ryffel, Q., Udris, L., Rieser, R., & Schneider, J. (2025). Wissen ohne Nachrichten? Wie News-Deprivation mit Wissen, demokratierelevanten Einstellungen und dem Informationsverhalten zusammenhängt (Jahrbuch Qualität der Medien, Studie 2/2025). fög – Forschungszentrum Öffentlichkeit und Gesellschaft, Universität Zürich. https://www.foeg.uzh.ch/dam/jcr:6fd74360-2b91-4e74-b0ef-fc39294510af/JB_2025_Studie_II_Wissen-ohne-Nachrichten_20251103_final.pdf
 - Tully, M., Maksl, A., Ashley, S., Vraga, E. K., & Craft, S. (2022). Defining and conceptualizing news literacy. Journalism, 23(8), 1589–1606. https://doi.org/10.1177/14648849211005888
 
 Hinweis: Dies ist ein Schulprojekt der ZHAW (Gruppe 09), keine Studie.
