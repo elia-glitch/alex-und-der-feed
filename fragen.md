@@ -232,7 +232,7 @@ Wie wird die SRG (zum Beispiel SRF) überwiegend finanziert?
 
 **Richtige Antwort:** B
 
-**Erklärung:** Die SRG finanziert sich überwiegend über die Radio- und Fernsehabgabe, die Haushalte und Unternehmen bezahlen. Dazu kommen kommerzielle Einnahmen. Über die Höhe dieser Abgabe wurde abgestimmt: 62 % lehnten eine Initiative ab, die sie pro Haushalt von 335 auf 200 Franken senken wollte (Egan et al., 2026, S. 116). Zu wissen, wer ein Medium bezahlt, gehört zum Context (Tully et al., 2022, S. 1593).
+**Erklärung:** Die SRG finanziert sich überwiegend über die Radio- und Fernsehabgabe, die Haushalte und Unternehmen bezahlen. Dazu kommen kommerzielle Einnahmen. Über die Höhe dieser Abgabe wurde abgestimmt: 62 % lehnten eine Initiative ab, die sie pro Haushalt von 335 auf 200 Franken senken wollte (Egan et al., 2026, S. 116). Zu wissen, wer ein Medium bezahlt, gehört zum Context (Tully et al., 2022, S. 1593–1594).
 
 ## Abschluss
 
