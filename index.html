@@ -198,6 +198,13 @@ const SOURCES = [
   { text: "Tully, M., Maksl, A., Ashley, S., Vraga, E. K., & Craft, S. (2022). Defining and conceptualizing news literacy. Journalism, 23(8), 1589–1606.", url: "https://doi.org/10.1177/14648849211005888" }
 ];
 
+// Personas zur Auswahl auf der Startseite (alle heissen Alex, gleiche Geschichte)
+const PERSONAS = [
+  { id: "m", label: "männlich" },
+  { id: "w", label: "weiblich" },
+  { id: "n", label: "divers" }
+];
+
 const NOTE = "Hinweis: Dies ist ein Schulprojekt der ZHAW (Gruppe 09), keine Studie.";
 </script>
 
@@ -290,6 +297,7 @@ const NOTE = "Hinweis: Dies ist ein Schulprojekt der ZHAW (Gruppe 09), keine Stu
   /* ---------- Alex ---------- */
   .alex { position: relative; flex: none; width: 76px; }
   .alex svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .alex svg, .pfig svg { isolation: isolate; }  /* Druckfarben mischen sich nicht mit dem Hintergrund */
   .alex-lg { width: 150px; }
   .alex-md { width: 96px; }
   .alex-sm { width: 70px; }
@@ -536,6 +544,38 @@ const NOTE = "Hinweis: Dies ist ein Schulprojekt der ZHAW (Gruppe 09), keine Stu
     border-radius: 50%; background: var(--c); color: #fff; font-family: var(--mono); font-weight: 700; font-size: 1rem;
     border: 2px solid var(--ink);
   }
+  /* Persona-Auswahl: aufgeklebte Karten */
+  .persona-pick { margin: .4rem 0 1.3rem; }
+  .persona-pick legend { padding: 0; margin-bottom: 1.1rem; font-size: 1.25rem; font-weight: 700; }
+  .persona-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; }
+  .persona {
+    position: relative; display: flex; flex-direction: column; align-items: center;
+    padding: 1rem .3rem .55rem; text-align: center;
+    background: var(--paper-hi); border: 2px solid var(--ink); border-radius: 3px;
+    box-shadow: 3px 3px 0 var(--hair);
+    transition: background-color .15s ease, box-shadow .12s ease, transform .08s ease;
+  }
+  .persona input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; z-index: 1; }
+  .persona::before {
+    content: ""; position: absolute; top: -10px; left: 50%; width: 46px; height: 17px; margin-left: -23px;
+    background: rgba(255, 228, 92, .8); transform: rotate(-4deg);
+  }
+  .persona .pfig { width: 84px; max-width: 100%; }
+  .persona .pfig svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .persona strong { font-size: 1.15rem; line-height: 1.1; margin-top: .3rem; }
+  .persona .ptag { font-family: var(--mono); font-size: 1rem; color: var(--muted); }
+  @media (hover: hover) { .persona:not(.is-checked):hover { box-shadow: 3px 3px 0 var(--ink); } }
+  .persona:active { transform: translate(2px, 2px); }
+  .persona:has(input:focus-visible), .persona.has-focus { outline: 3px solid var(--blue); outline-offset: 3px; }
+  .persona.is-checked { background: var(--marker); box-shadow: 4px 4px 0 var(--ink); }
+  .persona.is-checked::before { background: rgba(255, 255, 255, .75); }
+  .persona.is-checked .ptag { color: var(--ink); }
+  .persona.is-checked::after {
+    content: "Gewählt"; position: absolute; top: -.85rem; right: -.5rem; z-index: 2;
+    padding: 0 .3rem; border: 3px solid var(--red); border-radius: 3px; background: rgba(255, 255, 255, .92);
+    color: var(--red); font-family: var(--mono); font-size: 1rem; font-weight: 800; text-transform: uppercase; line-height: 1.25;
+    transform: rotate(6deg); animation: stampin .3s cubic-bezier(.2,.9,.3,1.3) both; --rot: 6deg;
+  }
   .footer-note { font-family: var(--sans); font-size: 1rem; color: var(--muted); margin-top: 2.5rem; padding-top: .7rem; border-top: 1px solid var(--hair); }
 
   /* ---------- Auswertung ---------- */
@@ -708,7 +748,13 @@ const NOTE = "Hinweis: Dies ist ein Schulprojekt der ZHAW (Gruppe 09), keine Stu
   const app = document.getElementById("app");
   const LETTERS = ["A", "B", "C", "D", "E", "F"];
   const REDUCED = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const state = { run: [], index: 0, results: {}, lastPct: 0, stress: 100, streak: 0, bestStreak: 0 };
+  // Gewählte Persona: aus dem letzten Besuch übernehmen, sonst zufällig
+  function loadPersona() {
+    try { const v = localStorage.getItem("alex-persona"); if (PERSONAS.some(p => p.id === v)) return v; } catch (e) {}
+    return PERSONAS[Math.floor(Math.random() * PERSONAS.length)].id;
+  }
+  function savePersona(v) { try { localStorage.setItem("alex-persona", v); } catch (e) {} }
+  const state = { run: [], index: 0, results: {}, lastPct: 0, stress: 100, streak: 0, bestStreak: 0, persona: loadPersona() };
   let activeSlider = null;
   const FEED_QUESTIONS = QUESTIONS.filter(q => q.quote);
 
@@ -818,65 +864,91 @@ const NOTE = "Hinweis: Dies ist ein Schulprojekt der ZHAW (Gruppe 09), keine Stu
     return el("div", { class: "runhead", "aria-hidden": "true" }, [el("b", { text: INTRO.title }), el("span", { text: "News Literacy" })]);
   }
 
-  // ---------- Alex (SVG-Figur) ----------
-  // Stimmungen: neutral, thinking, happy, sad, stressed, celebrate, okay, unsure
-  function alexSVG(mood) {
-    const ink = "#2b1d16", hair = "#4b2e1f", skin = "#f8cfa8", skinDark = "#eab48a";
+  // ---------- Alex (SVG-Figur im Risodruck-Stil) ----------
+  // Personas: gleiche Figur, anderes Aussehen. Farben werden flach und leicht versetzt
+  // unter die Tintenlinie gedruckt. Stimmungen: neutral, thinking, happy, sad, stressed,
+  // celebrate, okay, unsure
+  const LOOKS = {
+    m: { skin: "#f6cba5", hair: "#3b2418", top: "#2b4bcf", topD: "#1d338f",
+         hairBack: "",
+         hairFront: "M29 54 C26 32 42 22 60 22 C79 22 95 32 91 54 C84 44 74 40 60 41 C47 41 36 45 29 54 Z M56 23 C52 12 62 8 67 14 C62 14 60 18 61 23 Z" },
+    w: { skin: "#ebb98f", hair: "#5a2d1a", top: "#c63a24", topD: "#8e2414",
+         hairBack: "M27 60 C22 34 40 20 60 20 C82 20 99 34 94 62 C98 84 100 104 92 114 C88 100 90 80 88 66 L32 66 C30 80 32 100 28 114 C20 104 23 84 27 60 Z",
+         hairFront: "M29 58 C26 32 42 21 60 21 C80 21 95 32 91 58 C86 46 78 40 70 40 C66 46 56 48 42 46 C36 48 31 53 29 58 Z" },
+    n: { skin: "#c98d63", hair: "#1c1a17", top: "#f0c63a", topD: "#b8901a",
+         hairBack: "",
+         hairFront: "M28 56 C24 30 40 17 62 18 C84 19 96 34 91 52 C88 44 82 42 78 42 C74 36 66 34 56 37 C46 40 36 44 28 56 Z" }
+  };
+  let svgUid = 0;
+  function alexSVG(mood, persona) {
+    const key = LOOKS[persona] ? persona : (LOOKS[state.persona] ? state.persona : "m");
+    const L = LOOKS[key];
+    const ink = "#1c1a17";
+    const uid = "ax" + (svgUid++);
     const P = (d, w) => '<path d="' + d + '" fill="none" stroke="' + ink + '" stroke-width="' + (w || 3.2) + '" stroke-linecap="round" stroke-linejoin="round"/>';
     const dotEyes = (dy) => '<g class="eyes">' +
-      '<ellipse cx="46" cy="' + (57 + dy) + '" rx="4.6" ry="5.6" fill="' + ink + '"/><circle cx="47.6" cy="' + (54.8 + dy) + '" r="1.7" fill="#fff"/>' +
-      '<ellipse cx="74" cy="' + (57 + dy) + '" rx="4.6" ry="5.6" fill="' + ink + '"/><circle cx="75.6" cy="' + (54.8 + dy) + '" r="1.7" fill="#fff"/></g>';
+      '<ellipse cx="46" cy="' + (57 + dy) + '" rx="4.4" ry="5.4" fill="' + ink + '"/><circle cx="47.6" cy="' + (54.9 + dy) + '" r="1.6" fill="#fff"/>' +
+      '<ellipse cx="74" cy="' + (57 + dy) + '" rx="4.4" ry="5.4" fill="' + ink + '"/><circle cx="75.6" cy="' + (54.9 + dy) + '" r="1.6" fill="#fff"/></g>';
     const happyEyes = P("M39.5 59 Q46 50.5 52.5 59") + P("M67.5 59 Q74 50.5 80.5 59");
-    const wideEyes = '<g class="eyes"><circle cx="46" cy="57" r="7.5" fill="#fff" stroke="' + ink + '" stroke-width="2.4"/><circle cx="46" cy="58" r="3.4" fill="' + ink + '"/>' +
-      '<circle cx="74" cy="57" r="7.5" fill="#fff" stroke="' + ink + '" stroke-width="2.4"/><circle cx="74" cy="58" r="3.4" fill="' + ink + '"/></g>';
+    const wideEyes = '<g class="eyes"><circle cx="46" cy="57" r="7.2" fill="#fff" stroke="' + ink + '" stroke-width="2.4"/><circle cx="46" cy="58" r="3.3" fill="' + ink + '"/>' +
+      '<circle cx="74" cy="57" r="7.2" fill="#fff" stroke="' + ink + '" stroke-width="2.4"/><circle cx="74" cy="58" r="3.3" fill="' + ink + '"/></g>';
     const brows = {
-      neutral: P("M39 44.5 Q46 41.5 53 44.5", 3) + P("M67 44.5 Q74 41.5 81 44.5", 3),
-      raised: P("M39 44.5 Q46 41.5 53 44.5", 3) + P("M67 40 Q74 36 81 40", 3),
-      happy: P("M39 42 Q46 38 53 42", 3) + P("M67 42 Q74 38 81 42", 3),
-      worried: P("M39 45.5 Q46 44 52.5 40.5", 3) + P("M67.5 40.5 Q74 44 81 45.5", 3)
+      neutral: P("M40 45.5 Q46 43 52 45.5", 3) + P("M68 45.5 Q74 43 80 45.5", 3),
+      raised: P("M40 45.5 Q46 43 52 45.5", 3) + P("M68 42 Q74 38.5 80 42", 3),
+      happy: P("M40 44 Q46 40.5 52 44", 3) + P("M68 44 Q74 40.5 80 44", 3),
+      worried: P("M40 46.5 Q46 45 51.5 42", 3) + P("M68.5 42 Q74 45 80 46.5", 3)
     };
     const mouths = {
       neutral: P("M53 72 Q60 76.5 67 72"),
       thinking: P("M55 74.5 Q61 72 66.5 74"),
-      open: '<path d="M47 69.5 Q60 88 73 69.5 Z" fill="#7a2e2e" stroke="' + ink + '" stroke-width="2.6" stroke-linejoin="round"/>' +
-            '<path d="M53.5 77.5 Q60 83.5 66.5 77.5 Q60 80 53.5 77.5 Z" fill="#f87171"/>',
-      sad: P("M51.5 77.5 Q60 70 68.5 77.5"),
+      open: '<path d="M48 69.5 Q60 86 72 69.5 Z" fill="#7a2e2e" stroke="' + ink + '" stroke-width="2.6" stroke-linejoin="round"/>' +
+            '<path d="M54 77 Q60 82.5 66 77 Q60 79.5 54 77 Z" fill="#e8705f"/>',
+      sad: P("M52 77.5 Q60 70.5 68 77.5"),
       wavy: P("M49 75 q2.75 -3.2 5.5 0 t5.5 0 t5.5 0 t5.5 0", 2.8),
-      smile: P("M49.5 70.5 Q60 80 70.5 70.5"),
+      smile: P("M50 70.5 Q60 79.5 70 70.5"),
       flat: P("M54 74.5 L66 74.5")
     };
-    const sweat = '<path class="sweat" d="M92 35 q5.5 8.5 0 11.5 q-5.5 -3 0 -11.5 Z" fill="#7dd3fc" stroke="#38bdf8" stroke-width="1.2"/>';
-    const star = (x, y, s, c, d) => '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><path class="spark" style="animation-delay:' + (d || 0) + 's" d="M0 -8 L2.2 -2.2 L8 0 L2.2 2.2 L0 8 L-2.2 2.2 L-8 0 L-2.2 -2.2 Z" fill="' + c + '"/></g>';
-    const phone = '<rect x="64" y="99" width="20" height="30" rx="4.5" fill="#1f2937"/><rect x="66.5" y="102.5" width="15" height="21" rx="2" fill="#93c5fd"/>' +
-                  '<rect x="68.5" y="105" width="11" height="3" rx="1.5" fill="#fff"/><rect x="68.5" y="110.5" width="8" height="3" rx="1.5" fill="#fff"/>' +
-                  '<circle cx="70" cy="125" r="6.5" fill="' + skin + '" stroke="' + skinDark + '" stroke-width="1.5"/>';
-
+    const sweat = '<path class="sweat" d="M90 34 q5.5 8.5 0 11.5 q-5.5 -3 0 -11.5 Z" fill="#7db3e8" stroke="' + ink + '" stroke-width="1.6"/>';
+    const star = (x, y, s, c, d) => '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><path class="spark" style="animation-delay:' + (d || 0) + 's" d="M0 -8 L2.2 -2.2 L8 0 L2.2 2.2 L0 8 L-2.2 2.2 L-8 0 L-2.2 -2.2 Z" fill="' + c + '" stroke="' + ink + '" stroke-width="1.4" stroke-linejoin="round"/></g>';
+    const phone = '<rect x="64" y="101" width="20" height="30" rx="4" fill="' + ink + '"/><rect x="66.5" y="104.5" width="15" height="20" rx="1.5" fill="#a9bdf0"/>' +
+                  '<rect x="68.5" y="107" width="11" height="3" fill="#fbf8f0"/><rect x="68.5" y="112.5" width="8" height="3" fill="#fbf8f0"/>' +
+                  '<circle cx="70" cy="127" r="6.5" fill="' + L.skin + '" stroke="' + ink + '" stroke-width="2.4"/>';
     const M = {
       neutral:   { eyes: dotEyes(0), brows: brows.neutral, mouth: mouths.neutral },
       thinking:  { eyes: dotEyes(-2.5), brows: brows.raised, mouth: mouths.thinking },
-      happy:     { eyes: happyEyes, brows: brows.happy, mouth: mouths.open, blush: .6 },
+      happy:     { eyes: happyEyes, brows: brows.happy, mouth: mouths.open, blush: .7 },
       sad:       { eyes: dotEyes(1), brows: brows.worried, mouth: mouths.sad, extra: sweat },
       stressed:  { eyes: wideEyes, brows: brows.worried, mouth: mouths.wavy, extra: sweat, front: phone },
-      celebrate: { eyes: happyEyes, brows: brows.happy, mouth: mouths.open, blush: .65,
-                   extra: star(10, 30, 1.2, "#facc15") + star(110, 22, 1, "#f97316", .4) + star(4, 82, .8, "#7c3aed", .8) + star(114, 76, .9, "#22c55e", 1.2) },
-      okay:      { eyes: dotEyes(0), brows: brows.happy, mouth: mouths.smile, blush: .5 },
+      celebrate: { eyes: happyEyes, brows: brows.happy, mouth: mouths.open, blush: .75,
+                   extra: star(10, 30, 1.2, "#ffe45c") + star(110, 22, 1, "#c63a24", .4) + star(6, 84, .8, "#2b4bcf", .8) + star(112, 78, .9, "#ffe45c", 1.2) },
+      okay:      { eyes: dotEyes(0), brows: brows.happy, mouth: mouths.smile, blush: .55 },
       unsure:    { eyes: dotEyes(0), brows: brows.worried, mouth: mouths.flat, extra: sweat }
     };
     const m = M[mood] || M.neutral;
-    return '<svg viewBox="0 0 120 132" aria-hidden="true" focusable="false">' +
-      // Körper (Hoodie) mit leichtem 3D-Schatten
-      '<path d="M20 132 C20 104 37 90 60 90 C83 90 100 104 100 132 Z" fill="#1d338f"/>' +
-      '<path d="M24 132 C24 107 39 94 60 94 C81 94 96 107 96 132 Z" fill="#2b4bcf"/>' +
-      '<path d="M46 92 Q60 104 74 92" fill="none" stroke="#16287a" stroke-width="3.5" stroke-linecap="round"/>' +
-      '<path d="M54 99 L53 113 M66 99 L67 113" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>' +
+    const body = "M18 134 C18 106 36 92 60 92 C84 92 102 106 102 134 Z";
+    const neck = "M51 84 L51 96 Q60 101 69 96 L69 84 Z";
+    const head = "M60 22 C80 22 93 37 93 58 C93 80 79 92 60 92 C41 92 27 80 27 58 C27 37 40 22 60 22 Z";
+    const ears = '<path d="M28.5 54 C20 52 19 67 29.5 67" fill="' + L.skin + '"/><path d="M91.5 54 C100 52 101 67 90.5 67" fill="' + L.skin + '"/>';
+    const lineAttr = 'fill="none" stroke="' + ink + '" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
+    const blush = (m.blush || .4);
+    return '<svg viewBox="0 0 120 136" aria-hidden="true" focusable="false">' +
+      '<defs><mask id="' + uid + '" maskUnits="userSpaceOnUse" x="-20" y="-20" width="160" height="180"><rect x="-20" y="-20" width="160" height="180" fill="#fff"/><path d="' + head + '" fill="#000"/></mask></defs>' +
+      // Farbschicht, leicht versetzt
+      '<g transform="translate(3 2.5)" style="mix-blend-mode:multiply">' +
+        (L.hairBack ? '<path d="' + L.hairBack + '" fill="' + L.hair + '"/>' : "") +
+        '<path d="' + body + '" fill="' + L.top + '"/><path d="' + neck + '" fill="' + L.skin + '"/><path d="' + head + '" fill="' + L.skin + '"/>' +
+      '</g>' +
+      // Tintenlinien
+      '<g ' + lineAttr + '>' +
+        '<g mask="url(#' + uid + ')">' + (L.hairBack ? '<path d="' + L.hairBack + '"/>' : "") + '<path d="' + body + '"/><path d="' + neck + '"/></g>' +
+        '<path d="M44 94 Q60 108 76 94" stroke="' + L.topD + '" stroke-width="4"/>' +
+        (key === "m" ? '<path d="M54 100 L53 114 M66 100 L67 114" stroke-width="2.6"/>' : "") +
+      '</g>' +
       '<g class="head">' +
-        '<circle cx="23" cy="59" r="7.5" fill="' + skinDark + '"/><circle cx="97" cy="59" r="7.5" fill="' + skinDark + '"/>' +
-        '<circle cx="60" cy="56" r="37.5" fill="' + skinDark + '"/>' +
-        '<circle cx="60" cy="54" r="36.5" fill="' + skin + '"/>' +
-        '<path d="M22.5 52 C21 22 44 12 62 13 C85 14 100 28 97.5 52 C90 41 80 35 70 37 C62 30 50 30 43.5 38.5 C35.5 36.5 27.5 43 22.5 52 Z" fill="' + hair + '"/>' +
-        '<path d="M57 15 C54 3 67 0 72 7 C67 7 63.5 10.5 62.5 15.5 Z" fill="' + hair + '"/>' +
-        '<ellipse cx="37" cy="68" rx="7" ry="4.5" fill="#f87171" opacity="' + (m.blush || .35) + '"/>' +
-        '<ellipse cx="83" cy="68" rx="7" ry="4.5" fill="#f87171" opacity="' + (m.blush || .35) + '"/>' +
+        '<g ' + lineAttr + '>' + ears + '<path d="' + head + '"/><path d="' + L.hairFront + '" fill="' + L.hair + '"/></g>' +
+        (key === "n" ? '<circle cx="28" cy="70" r="2.6" fill="none" stroke="' + ink + '" stroke-width="2"/>' : "") +
+        '<ellipse cx="37" cy="68" rx="6.5" ry="4" fill="#e8705f" opacity="' + blush + '"/>' +
+        '<ellipse cx="83" cy="68" rx="6.5" ry="4" fill="#e8705f" opacity="' + blush + '"/>' +
         m.brows + m.eyes + m.mouth +
       '</g>' +
       (m.front || "") + (m.extra || "") +
@@ -920,6 +992,30 @@ const NOTE = "Hinweis: Dies ist ein Schulprojekt der ZHAW (Gruppe 09), keine Stu
         el("span", { class: "num", text: String(b.id), "aria-hidden": "true" }),
         el("span", { text: b.title + " (" + b.focus + ")" })
       ])));
+    // Persona-Auswahl: wer ist Alex für dich?
+    const cards = PERSONAS.map(p => {
+      const input = el("input", { type: "radio", name: "persona", value: p.id, "aria-label": "Alex, " + p.label });
+      input.checked = p.id === state.persona;
+      const label = el("label", { class: "persona" + (input.checked ? " is-checked" : "") }, [
+        input,
+        el("span", { class: "pfig", "aria-hidden": "true", html: alexSVG("neutral", p.id) }),
+        el("strong", { text: "Alex", "aria-hidden": "true" }),
+        el("span", { class: "ptag", text: p.label, "aria-hidden": "true" })
+      ]);
+      input.addEventListener("change", () => {
+        if (!input.checked) return;
+        state.persona = p.id;
+        savePersona(p.id);
+        cards.forEach(c => c.label.classList.toggle("is-checked", c.input.checked));
+        hero.className = "alex pop";
+        hero.querySelector("svg").outerHTML = alexSVG("stressed");
+      });
+      return { input, label };
+    });
+    const picker = el("fieldset", { class: "persona-pick" }, [
+      el("legend", { text: "Wer ist Alex für dich?" }),
+      el("div", { class: "persona-grid" }, cards.map(c => c.label))
+    ]);
     const start = el("button", { class: "btn", type: "button", text: "Start", onclick: () => { newRun(); renderQuestion(); } });
     show([
       el("div", { class: "hero" }, [hero]),
@@ -927,6 +1023,7 @@ const NOTE = "Hinweis: Dies ist ein Schulprojekt der ZHAW (Gruppe 09), keine Stu
       h1,
       el("p", { class: "scenario", text: INTRO.scenario }),
       el("p", { class: "meta", text: INTRO.duration + " · 15 Fragen in drei Blöcken" }),
+      picker,
       list,
       el("p", { text: "Wähle bei jeder Frage eine Antwort und klicke auf «Antwort prüfen». Danach siehst du, ob es stimmt, und eine kurze Erklärung." }),
       el("div", { class: "actions" }, [start]),
