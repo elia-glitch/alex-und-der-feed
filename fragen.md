@@ -170,12 +170,12 @@ Wie viel Prozent der Befragten weltweit sind besorgt, was im Internet echt und w
 
 *Typ: Einzelauswahl*
 
-Du willst dich zu einem Konflikt ausgewogen informieren. Welche Auswahl passt am besten?
+Du willst dich zu einem Konflikt ausgewogen informieren. Wie gehst du vor?
 
-- A) Drei Beiträge desselben Creators, dem du schon folgst.
-- B) Eine Meldung eines öffentlich-rechtlichen Mediums, ein internationales Medium und eine Stimme aus der betroffenen Region, als Einzelperspektive eingeordnet. **(richtig)**
-- C) Nur die Videos mit den meisten Likes.
-- D) Nur Beiträge, die deine Meinung bestätigen.
+- A) Ich schaue mir Beiträge von Creator/innen mit hoher Reichweite an.
+- B) Ich informiere mich bei mehreren öffentlichen Medien und höre mir Stimmen aus der betroffenen Region an. **(richtig)**
+- C) Ich schaue mir die Videos mit den meisten Likes an.
+- D) Ich schaue mir Beiträge an, die meine Meinung bestätigen.
 
 **Richtige Antwort:** B
 
