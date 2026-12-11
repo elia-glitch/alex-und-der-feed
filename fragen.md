@@ -242,7 +242,7 @@ Anzeige: Punktestand (x von 15) und Trefferquote pro Block.
 
 1. Dein Feed ist kein Zufall: Du kannst ihn steuern.
 2. Frage dich bei jedem Beitrag: Nachricht, Meinung oder Gefühl?
-3. Ein Haken prüft das Konto, nicht den Inhalt.
+3. Der blaue Haken bei einem Konto sagt etwas über das Konto aus, nicht darüber, ob ein Beitrag stimmt.
 4. Informiere dich aus mehreren Quellen und mach bewusst Pausen, statt dich zurückzuziehen.
 
 ## Quellen
