@@ -194,7 +194,7 @@ Dich belasten Kriegsvideos stark. Welche Reaktion passt am besten zu bewusster N
 
 **Richtige Antwort:** B
 
-**Erklärung:** Pausen sind legitim, dauerhaftes Meiden führt aber zu Informationsverlust. Tully et al. (2022, S. 1600) sprechen von aktiver Steuerung des eigenen News-Konsums. Dazu gehört auch, gezielt nach Einordnung und guten Nachrichten zu suchen.
+**Erklärung:** Pausen sind legitim, dauerhaftes Meiden führt aber zu Informationsverlust. Tully et al. (2022, S. 1600) sprechen von aktiver Steuerung des eigenen News-Konsums. Alex hilft es zudem, gezielt nach Einordnung und guten Nachrichten zu suchen.
 
 ### Frage 13
 
